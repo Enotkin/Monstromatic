@@ -6,19 +6,19 @@
         mc:Ignorable="d" d:DesignWidth="1040" d:DesignHeight="690"
         Width="1040" Height="690" MinWidth="650" MinHeight="350"
         x:Class="Monstromatic.Views.MainWindow" Title="Monstromatic"
-        SystemDecorations="BorderOnly" ExtendClientAreaToDecorationsHint="True"
+        CanMaximize="False" SystemDecorations="BorderOnly" ExtendClientAreaToDecorationsHint="True"
         ExtendClientAreaChromeHints="NoChrome" ExtendClientAreaTitleBarHeightHint="0"
         WindowStartupLocation="CenterScreen" Background="{DynamicResource CanvasBrush}"
         Design.DataContext="{Binding Source={StaticResource DesignVmLocator}, Path=MainWindowVM}">
     <Grid RowDefinitions="Auto,*">
-        <views:CustomHeader Heading="Monstromatic" Caption="МАСТЕРСКАЯ МОНСТРОВ">
+        <views:CustomHeader Heading="Monstromatic" Caption="МАСТЕРСКАЯ МОНСТРОВ" Background="{DynamicResource PanelBrush}" Foreground="{DynamicResource AccentBrush}">
             <views:CustomHeader.Tools>
                 <StackPanel Orientation="Horizontal" Spacing="7">
                     <Button Height="34" Padding="12,0" Background="Transparent" BorderThickness="0"
                             Content="Настройки" AutomationProperties.Name="Настройки">
                         <Button.Flyout>
                             <MenuFlyout Placement="BottomEdgeAlignedRight">
-                                <MenuItem Header="Стартовые уровни" Command="{Binding EditQualityLevelsCommand}" />
+                                <MenuItem Header="Типы монстров" Command="{Binding EditQualityLevelsCommand}" />
                                 <MenuItem Header="Скиллы" Command="{Binding EditSkillsCommand}" />
                                 <Separator />
                                 <MenuItem Header="Сбросить настройки" Command="{Binding ResetSettingsCommand}" />

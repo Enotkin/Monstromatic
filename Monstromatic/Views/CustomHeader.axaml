@@ -1,30 +1,43 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="Monstromatic.Views.CustomHeader" x:Name="Root">
-    <Border Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource LineBrush}"
-            BorderThickness="0,0,0,1" Padding="14,9">
-        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+    <UserControl.Styles>
+        <Style Selector="Button.windowAction">
+            <Setter Property="Width" Value="32" />
+            <Setter Property="Height" Value="32" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="Button.closeWindow:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#963849" />
+        </Style>
+    </UserControl.Styles>
+    <Border Background="{Binding Background, ElementName=Root}" BorderBrush="{DynamicResource LineBrush}"
+            BorderThickness="0,0,0,1" Padding="14,9,9,9">
+        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
             <Grid Background="Transparent" ColumnDefinitions="Auto,*" ColumnSpacing="9"
                   PointerPressed="TitlePressed" ToolTip.Tip="{Binding Heading, ElementName=Root}">
                 <Image Name="BrandMark" Width="37" Height="37" IsHitTestVisible="False" />
                 <StackPanel Grid.Column="1" VerticalAlignment="Center" IsHitTestVisible="False">
-                    <TextBlock Text="{Binding Caption, ElementName=Root}" Foreground="{DynamicResource AccentBrush}"
+                    <TextBlock Text="{Binding Caption, ElementName=Root}" Foreground="{Binding Foreground, ElementName=Root}"
                                FontSize="10" FontWeight="Bold" LetterSpacing="1.4" />
                     <TextBlock Text="{Binding Heading, ElementName=Root}" Foreground="{DynamicResource InkBrush}"
                                FontSize="18" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
                 </StackPanel>
             </Grid>
             <ContentControl Grid.Column="1" Content="{Binding Tools, ElementName=Root}" VerticalAlignment="Center" />
-            <Button x:Name="WindowMenuButton" Grid.Column="2" Width="36" Height="34" Padding="0"
-                    HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
-                    Background="{DynamicResource RaisedBrush}" BorderBrush="{DynamicResource LineBrush}" CornerRadius="7"
-                    AutomationProperties.Name="Меню окна" ToolTip.Tip="Меню окна (Alt+пробел)">
-                <PathIcon Width="15" Height="14" Foreground="{DynamicResource InkBrush}"
-                          Data="M0,0 H16 V2 H0 Z M0,6 H16 V8 H0 Z M0,12 H16 V14 H0 Z" />
-                <Button.Flyout>
-                    <MenuFlyout Opening="MenuOpening" Placement="BottomEdgeAlignedRight" />
-                </Button.Flyout>
-            </Button>
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="1" VerticalAlignment="Center">
+                <Button Name="MinimizeButton" Classes="windowAction" IsVisible="{Binding $parent[Window].CanMinimize}"
+                        Click="MinimizeWindow" AutomationProperties.Name="Свернуть окно" ToolTip.Tip="Свернуть">
+                    <Border Width="12" Height="1.4" Background="{DynamicResource InkBrush}" />
+                </Button>
+                <Button Name="CloseButton" Classes="windowAction closeWindow" Click="CloseWindow"
+                        AutomationProperties.Name="Закрыть окно" ToolTip.Tip="Закрыть">
+                    <Path Width="11" Height="11" Stretch="Uniform" Stroke="{DynamicResource InkBrush}"
+                          StrokeThickness="1.5" Data="M1,1 L11,11 M11,1 L1,11" />
+                </Button>
+            </StackPanel>
         </Grid>
     </Border>
 </UserControl>

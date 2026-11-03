@@ -1,12 +1,13 @@
 <Window xmlns="https://github.com/avaloniaui"
+        xmlns:views="clr-namespace:Monstromatic.Views"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
         d:DesignWidth="520"
         d:DesignHeight="540"
-        x:Class="Monstromatic.Views.QualityLevelsWindow"
-        Title="Стартовые уровни"
+        x:Class="Monstromatic.Views.QualityLevelsWindow" Classes="dialog"
+        Title="Типы монстров"
         Width="520"
         Height="540"
         MinWidth="460"
@@ -15,97 +16,105 @@
         ShowInTaskbar="False"
         WindowStartupLocation="CenterOwner">
 
-    <Grid RowDefinitions="Auto,*,Auto,Auto" Margin="22">
-        <StackPanel Grid.Row="0" Spacing="6" Margin="0,0,0,18">
-            <TextBlock Classes="overline" Text="НАСТРОЙКИ ПРОФИЛЯ" />
-            <TextBlock Text="Стартовые уровни"
-                       FontSize="24"
-                       FontWeight="SemiBold" />
-            <TextBlock Text="Укажите начальный уровень для каждого качества монстра."
-                       Foreground="{DynamicResource MutedBrush}"
-                       TextWrapping="Wrap" />
-        </StackPanel>
-
-        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
-            <ItemsControl ItemsSource="{Binding Qualities}" Margin="0,0,8,0">
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <Border Margin="0,0,0,8"
-                                Padding="12,10"
-                                Background="{DynamicResource PanelBrush}"
-                                BorderBrush="{DynamicResource LineBrush}"
-                                BorderThickness="1"
-                                CornerRadius="8">
-                            <Grid ColumnDefinitions="*,Auto,Auto" RowDefinitions="Auto,Auto">
-                                <TextBox Grid.Row="0"
-                                         Grid.Column="0"
-                                         Height="34"
-                                         Margin="0,0,10,0"
-                                         VerticalAlignment="Center"
-                                         Text="{Binding Name}"
-                                         Watermark="Например: Мини-Босс"
-                                         MaxLength="60" />
-                                <NumericUpDown Grid.Row="0"
-                                               Grid.Column="1"
-                                               Width="110"
-                                               Height="34"
-                                               VerticalAlignment="Center"
-                                               Value="{Binding Level}"
-                                               Increment="2"
-                                               Minimum="2"
-                                               Maximum="200"
-                                               FormatString="0"
-                                               ToolTip.Tip="Стартовый уровень монстра" />
-                                <Button Grid.Row="0"
-                                        Grid.Column="2"
-                                        Width="34"
-                                        Height="34"
-                                        Margin="7,0,0,0"
-                                        Padding="6"
-                                        VerticalAlignment="Center"
-                                        Command="{Binding RemoveCommand}"
-                                        ToolTip.Tip="Убрать качество">
-                                    <Path Data="M 2 2 L 12 12 M 12 2 L 2 12"
-                                          Stroke="{DynamicResource MutedBrush}"
-                                          StrokeThickness="2" />
-                                </Button>
-                                <TextBlock Grid.Row="1"
-                                           Grid.Column="0"
-                                           Grid.ColumnSpan="3"
-                                           Margin="0,6,0,0"
-                                           IsVisible="{Binding ValidationMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
-                                           Text="{Binding ValidationMessage}"
-                                           Foreground="#E98B8B"
-                                           FontSize="12"
-                                           TextWrapping="Wrap" />
-                            </Grid>
-                        </Border>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
-        </ScrollViewer>
-
-        <Button Grid.Row="2"
-                Height="38"
-                Margin="0,6,8,0"
-                HorizontalAlignment="Stretch"
-                HorizontalContentAlignment="Center"
-                CornerRadius="8"
-                Command="{Binding AddQualityCommand}"
-                Content="+  Добавить качество" />
-
-        <Grid Grid.Row="3" ColumnDefinitions="*,Auto" Margin="0,16,0,0">
-            <TextBlock Grid.Column="0"
-                       VerticalAlignment="Center"
-                       Text="{Binding ValidationMessage}"
-                       Foreground="#E98B8B"
-                       FontSize="12"
-                       TextWrapping="Wrap" />
-            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="9">
-                <Button Height="36" Padding="14,0" Content="Отмена" Click="CancelButton_OnClick" />
-                <Button Height="36" Padding="14,0" Classes="primary" Content="{Binding ConfirmButtonTooltip}"
-                        IsEnabled="{Binding CanSave}" Click="SaveButton_OnClick" />
+    <DockPanel>
+        <views:DialogHeader DockPanel.Dock="Top" />
+        <Grid RowDefinitions="Auto,Auto,*,Auto,Auto" Margin="22">
+            <StackPanel Grid.Row="0" Spacing="6" Margin="0,0,0,18">
+                <TextBlock Classes="overline" Text="НАСТРОЙКИ ПРОФИЛЯ" />
+                <TextBlock Text="Типы монстров"
+                           FontSize="24"
+                           FontWeight="SemiBold" />
+                <TextBlock Text="Для каждого типа задайте стартовый уровень монстра."
+                           Foreground="{DynamicResource MutedBrush}"
+                           TextWrapping="Wrap" />
             </StackPanel>
+
+            <Grid Grid.Row="1" Margin="13,0,21,7" ColumnDefinitions="*,110,41">
+                <TextBlock Classes="overline" Text="ТИП МОНСТРА" />
+                <TextBlock Grid.Column="1" Classes="overline" Text="УРОВЕНЬ" />
+            </Grid>
+
+            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                <ItemsControl ItemsSource="{Binding Qualities}" Margin="0,0,8,0">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Margin="0,0,0,8"
+                                    Padding="12,10"
+                                    Background="{DynamicResource PanelBrush}"
+                                    BorderBrush="{DynamicResource LineBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="8">
+                                <Grid ColumnDefinitions="*,Auto,Auto" RowDefinitions="Auto,Auto">
+                                    <TextBox Grid.Row="0"
+                                             Grid.Column="0"
+                                             Height="34"
+                                             Margin="0,0,10,0"
+                                             VerticalAlignment="Center"
+                                             Text="{Binding Name}" AutomationProperties.Name="Тип монстра"
+                                             Watermark="Например: Мини-Босс"
+                                             MaxLength="60" />
+                                    <NumericUpDown Grid.Row="0"
+                                                   Grid.Column="1"
+                                                   Width="110"
+                                                   Height="34"
+                                                   VerticalAlignment="Center"
+                                                   Value="{Binding Level}" AutomationProperties.Name="Стартовый уровень"
+                                                   Increment="2"
+                                                   Minimum="2"
+                                                   Maximum="200"
+                                                   FormatString="0"
+                                                   ToolTip.Tip="Стартовый уровень монстра" />
+                                    <Button Grid.Row="0"
+                                            Grid.Column="2"
+                                            Width="34"
+                                            Height="34"
+                                            Margin="7,0,0,0"
+                                            Padding="6"
+                                            VerticalAlignment="Center"
+                                            Command="{Binding RemoveCommand}"
+                                            ToolTip.Tip="Убрать тип">
+                                        <Path Data="M 2 2 L 12 12 M 12 2 L 2 12"
+                                              Stroke="{DynamicResource MutedBrush}"
+                                              StrokeThickness="2" />
+                                    </Button>
+                                    <TextBlock Grid.Row="1"
+                                               Grid.Column="0"
+                                               Grid.ColumnSpan="3"
+                                               Margin="0,6,0,0"
+                                               IsVisible="{Binding ValidationMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                               Text="{Binding ValidationMessage}"
+                                               Foreground="#E98B8B"
+                                               FontSize="12"
+                                               TextWrapping="Wrap" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+            <Button Grid.Row="3"
+                    Height="38"
+                    Margin="0,6,8,0"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    CornerRadius="8"
+                    Command="{Binding AddQualityCommand}"
+                    Content="+  Добавить тип" />
+
+            <Grid Grid.Row="4" ColumnDefinitions="*,Auto" Margin="0,16,0,0">
+                <TextBlock Grid.Column="0"
+                           VerticalAlignment="Center"
+                           Text="{Binding ValidationMessage}"
+                           Foreground="#E98B8B"
+                           FontSize="12"
+                           TextWrapping="Wrap" />
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="9">
+                    <Button Height="36" Padding="14,0" Content="Отмена" Click="CancelButton_OnClick" />
+                    <Button Height="36" Padding="14,0" Classes="primary" Content="{Binding ConfirmButtonTooltip}"
+                            IsEnabled="{Binding CanSave}" Click="SaveButton_OnClick" />
+                </StackPanel>
+            </Grid>
         </Grid>
-    </Grid>
+    </DockPanel>
 </Window>

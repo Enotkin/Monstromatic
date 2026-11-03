@@ -20,12 +20,6 @@ public partial class CustomHeader : UserControl
         AvaloniaProperty.Register<CustomHeader, Control?>(nameof(Tools));
 
     private static Bitmap? _brandMark;
-    private readonly MenuItem _minimize = new() { Header = "Свернуть", Icon = "−" };
-    private readonly MenuItem _maximize = new() { Icon = "□" };
-    private readonly MenuItem _close = new()
-    {
-        Header = "Закрыть окно", Icon = "×", InputGesture = new KeyGesture(Key.F4, KeyModifiers.Alt)
-    };
 
     public CustomHeader()
     {
@@ -36,13 +30,6 @@ public partial class CustomHeader : UserControl
             _brandMark = Bitmap.DecodeToWidth(asset, 128, BitmapInterpolationMode.HighQuality);
         }
         BrandMark.Source = _brandMark;
-        _minimize.Click += (_, _) =>
-        {
-            if (OwnerWindow is { } window)
-                window.WindowState = WindowState.Minimized;
-        };
-        _maximize.Click += (_, _) => ToggleMaximize();
-        _close.Click += (_, _) => OwnerWindow?.Close();
     }
 
     public string? Heading
@@ -63,69 +50,22 @@ public partial class CustomHeader : UserControl
         set => SetValue(ToolsProperty, value);
     }
 
-    public ItemCollection MenuItems => ((MenuFlyout)WindowMenuButton.Flyout!).Items;
-
     private Window? OwnerWindow => TopLevel.GetTopLevel(this) as Window;
 
-    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    private void TitlePressed(object? sender, PointerPressedEventArgs e)
     {
-        base.OnAttachedToVisualTree(e);
-        OwnerWindow?.AddHandler(KeyDownEvent, WindowKeyDown, RoutingStrategies.Tunnel);
-        if (!MenuItems.Contains(_close))
+        if (e.ClickCount == 1 && e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
         {
-            if (MenuItems.Count > 0)
-                MenuItems.Add(new Separator());
-
-            MenuItems.Add(_minimize);
-            MenuItems.Add(_maximize);
-            MenuItems.Add(_close);
-        }
-    }
-
-    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
-    {
-        if (e.Root is Window window)
-            window.RemoveHandler(KeyDownEvent, WindowKeyDown);
-
-        base.OnDetachedFromVisualTree(e);
-    }
-
-    private void MenuOpening(object? sender, EventArgs e)
-    {
-        if (OwnerWindow is not { } window)
-            return;
-
-        _maximize.Header = window.WindowState == WindowState.Maximized ? "Восстановить размер" : "Развернуть";
-        _maximize.IsEnabled = window.CanMaximize;
-        _minimize.IsEnabled = window.CanMinimize;
-    }
-
-    private void WindowKeyDown(object? sender, KeyEventArgs e)
-    {
-        if (e.Key == Key.Space && e.KeyModifiers == KeyModifiers.Alt)
-        {
-            WindowMenuButton.Focus();
-            WindowMenuButton.Flyout?.ShowAt(WindowMenuButton);
+            OwnerWindow?.BeginMoveDrag(e);
             e.Handled = true;
         }
     }
 
-    private void TitlePressed(object? sender, PointerPressedEventArgs e)
+    private void MinimizeWindow(object? sender, RoutedEventArgs e)
     {
-        if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed || OwnerWindow is not { } window)
-            return;
-
-        if (e.ClickCount == 2)
-            ToggleMaximize();
-        else
-            window.BeginMoveDrag(e);
-
-        e.Handled = true;
+        if (OwnerWindow is { CanMinimize: true } window)
+            window.WindowState = WindowState.Minimized;
     }
 
-    private void ToggleMaximize()
-    {
-        if (OwnerWindow is { CanMaximize: true } window)
-            window.WindowState = window.WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
-    }
+    private void CloseWindow(object? sender, RoutedEventArgs e) => OwnerWindow?.Close();
 }

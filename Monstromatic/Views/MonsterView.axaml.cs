@@ -1,10 +1,10 @@
 ﻿using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using System.Linq;
 using Avalonia.VisualTree;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using Avalonia.Markup.Xaml;
 using Avalonia.Media;
 using Avalonia.Threading;
 using Monstromatic.ViewModels;
@@ -13,32 +13,23 @@ namespace Monstromatic.Views
 {
     public partial class MonsterView : UserControl
     {
-        private bool _isExpanded = true;
-        
         public MonsterView()
         {
-            AvaloniaXamlLoader.Load(this);
+            InitializeComponent();
         }
 
-        
         private void ChangeExpandState(object sender, RoutedEventArgs routedEventArgs)
         {
-            _isExpanded = !_isExpanded;
-            var grid = this.GetControl<ItemsControl>("ExpanderGrid");
-            if (!_isExpanded)
-                grid.GetVisualDescendants().OfType<SkillLensPanel>().FirstOrDefault()?.ResetSelection();
-            grid.Height = _isExpanded ? double.NaN : 0;
-            // Clipping is disabled for the floating lens, so collapse must also
-            // hide the content instead of relying on a zero-height clip.
-            grid.IsVisible = _isExpanded;
-            
-            AnimateButton(sender as Visual, _isExpanded);
-        }
-        
-        private void AnimateButton(Visual button, in bool isExpanded)
-        {
-            if (button?.RenderTransform is RotateTransform transform) 
-                transform.Angle = isExpanded? 0 : 180;
+            var expanded = !ExpanderGrid.IsVisible;
+            if (!expanded)
+                ExpanderGrid.GetVisualDescendants().OfType<SkillLensPanel>().FirstOrDefault()?.ResetSelection();
+            ExpanderGrid.IsVisible = expanded;
+            if (CollapseChevron.RenderTransform is RotateTransform rotation)
+                rotation.Angle = expanded ? 0 : 180;
+
+            var label = expanded ? "Свернуть карточку монстра" : "Раскрыть карточку монстра";
+            ToolTip.SetTip(HideButton, label);
+            AutomationProperties.SetName(HideButton, label);
         }
 
         private void MonsterName_OnPointerPressed(object sender, PointerPressedEventArgs e)

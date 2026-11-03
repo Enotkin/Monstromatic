@@ -1,20 +1,23 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        x:Class="Monstromatic.Views.AboutWindow" Title="О программе"
-        Width="400" Height="270" CanResize="False" ShowInTaskbar="False"
+        xmlns:views="clr-namespace:Monstromatic.Views"
+        x:Class="Monstromatic.Views.AboutWindow" Classes="dialog" Title="О программе"
+        Width="400" Height="308" CanResize="False" ShowInTaskbar="False"
         WindowStartupLocation="CenterOwner">
-    <Grid Margin="24" RowDefinitions="Auto,*,Auto">
-        <TextBlock Classes="overline" Text="О ПРОГРАММЕ" Foreground="{StaticResource AccentBrush}" />
-        <StackPanel Grid.Row="1" Spacing="6" VerticalAlignment="Center">
-            <TextBlock Text="Monstromatic" FontSize="28" FontWeight="SemiBold" />
-            <TextBlock Text="Мастерская монстров для настольных ролевых игр."
-                       MaxWidth="320" HorizontalAlignment="Left" TextWrapping="Wrap" />
-            <TextBlock Name="InfoTextBlock" Foreground="{StaticResource MutedBrush}" FontSize="12" />
-        </StackPanel>
-        <Grid Grid.Row="2" ColumnDefinitions="*,Auto">
-            <Button Content="Проект на GitHub ↗" Click="Linkbutton_OnClick"
-                    HorizontalAlignment="Left" />
-            <Button Grid.Column="1" Content="Закрыть" Classes="primary" Click="CloseButton_OnClick" />
+    <DockPanel>
+        <views:DialogHeader DockPanel.Dock="Top" />
+        <Grid Margin="24" RowDefinitions="*,Auto">
+            <StackPanel Grid.Row="0" Spacing="6" VerticalAlignment="Center">
+                <TextBlock Text="Monstromatic" FontSize="28" FontWeight="SemiBold" />
+                <TextBlock Text="Мастерская монстров для настольных ролевых игр."
+                           MaxWidth="320" HorizontalAlignment="Left" TextWrapping="Wrap" />
+                <TextBlock Name="InfoTextBlock" Foreground="{StaticResource MutedBrush}" FontSize="12" />
+            </StackPanel>
+            <Grid Grid.Row="1" ColumnDefinitions="*,Auto">
+                <Button Content="Проект на GitHub ↗" Click="Linkbutton_OnClick"
+                        HorizontalAlignment="Left" />
+                <Button Grid.Column="1" Content="Закрыть" Classes="primary" Click="CloseButton_OnClick" />
+            </Grid>
         </Grid>
-    </Grid>
+    </DockPanel>
 </Window>

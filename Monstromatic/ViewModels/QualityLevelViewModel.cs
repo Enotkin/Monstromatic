@@ -74,7 +74,7 @@ public class QualityLevelViewModel : ViewModelBase
         {
             if (string.IsNullOrWhiteSpace(Name))
             {
-                return "Введите название качества";
+                return "Введите название типа";
             }
 
             if (IsDuplicateName)

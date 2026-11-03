@@ -7,29 +7,48 @@
         mc:Ignorable="d" x:Class="Monstromatic.Views.EncounterView"
         Design.DataContext="{Binding Source={StaticResource DesignVmLocator}, Path=EncounterViewModel}"
         Title="{Binding Name}" Background="{DynamicResource CanvasBrush}"
-        SystemDecorations="BorderOnly" CanResize="True"
+        SystemDecorations="BorderOnly" CanResize="True" CanMinimize="False" CanMaximize="False"
         ExtendClientAreaChromeHints="NoChrome" ExtendClientAreaToDecorationsHint="True"
         ExtendClientAreaTitleBarHeightHint="0" Width="510" MinWidth="450" MinHeight="300"
         SizeToContent="Height">
-    <Border Name="EncounterFrame" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1">
+    <Border Name="EncounterFrame" BorderBrush="{DynamicResource GroupAccentBrush}" BorderThickness="1">
         <Grid RowDefinitions="Auto,*">
-            <views:CustomHeader Name="EncounterHeader" Heading="{Binding Name}" Caption="ЭНКАУНТЕР">
-                <views:CustomHeader.Tools>
-                    <Border Name="LevelBadge" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1"
-                            Background="{DynamicResource RaisedBrush}" CornerRadius="7" Padding="10,5">
-                        <TextBlock Text="{Binding Level, StringFormat='Ур. {0}'}" FontSize="13"
-                                   Foreground="{DynamicResource InkBrush}" FontWeight="SemiBold" />
-                    </Border>
-                </views:CustomHeader.Tools>
-                <views:CustomHeader.MenuItems>
-                    <MenuItem Header="Повысить уровень (+2)" Icon="+" Command="{Binding AddLevelCommand}" />
-                    <MenuItem Header="Понизить уровень (−2)" Icon="−" Command="{Binding RemoveLevelCommand}" />
-                    <MenuItem Header="Сбросить изменения" Icon="↺" Command="{Binding ResetModificationsCommand}" />
-                    <MenuItem Header="Добавить в бестиарий" Icon="✦" Command="{Binding AddToBestiaryCommand}"
-                              IsVisible="{Binding CanAddToBestiary}" />
-                    <MenuItem Name="ColorMenu" Icon="●" Header="Цвет метки" />
-                </views:CustomHeader.MenuItems>
-            </views:CustomHeader>
+            <Border BorderBrush="{DynamicResource GroupAccentBrush}" BorderThickness="0,0,0,4">
+                <views:CustomHeader Name="EncounterHeader" Heading="{Binding Name}" Caption="ГРУППА МОНСТРОВ"
+                                    Background="{DynamicResource GroupHeaderBrush}" Foreground="{DynamicResource GroupAccentBrush}">
+                    <views:CustomHeader.Tools>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Border Name="LevelBadge" Background="{DynamicResource PanelBrush}" CornerRadius="7"
+                                    BorderBrush="{DynamicResource GroupAccentBrush}" BorderThickness="1">
+                                <StackPanel Orientation="Horizontal" Spacing="3" VerticalAlignment="Center">
+                                    <Button Name="LevelDownButton" Width="26" Height="30" Padding="0" Background="Transparent"
+                                            BorderThickness="0" Content="−" Command="{Binding RemoveLevelCommand}"
+                                            AutomationProperties.Name="Понизить уровень" ToolTip.Tip="Понизить уровень на 2" />
+                                    <TextBlock Text="{Binding Level, StringFormat='Ур. {0}'}" MinWidth="35"
+                                               FontSize="13" FontWeight="Bold" VerticalAlignment="Center" TextAlignment="Center"
+                                               Foreground="{DynamicResource GroupAccentBrush}" />
+                                    <Button Name="LevelUpButton" Width="26" Height="30" Padding="0" Background="Transparent"
+                                            BorderThickness="0" Content="+" Command="{Binding AddLevelCommand}"
+                                            AutomationProperties.Name="Повысить уровень" ToolTip.Tip="Повысить уровень на 2" />
+                                </StackPanel>
+                            </Border>
+                            <Button Name="GroupActionsButton" Width="33" Height="32" Padding="0"
+                                    AutomationProperties.Name="Действия группы" ToolTip.Tip="Действия группы">
+                                <PathIcon Width="14" Height="12" Foreground="{DynamicResource InkBrush}"
+                                          Data="M0,0 H16 V2 H0 Z M0,6 H16 V8 H0 Z M0,12 H16 V14 H0 Z" />
+                                <Button.Flyout>
+                                    <MenuFlyout Placement="BottomEdgeAlignedRight">
+                                        <MenuItem Header="Сбросить изменения" Icon="↺" Command="{Binding ResetModificationsCommand}" />
+                                        <MenuItem Header="Добавить в бестиарий" Icon="✦" Command="{Binding AddToBestiaryCommand}"
+                                                  IsVisible="{Binding CanAddToBestiary}" />
+                                        <MenuItem Name="ColorMenu" Icon="●" Header="Цвет группы" />
+                                    </MenuFlyout>
+                                </Button.Flyout>
+                            </Button>
+                        </StackPanel>
+                    </views:CustomHeader.Tools>
+                </views:CustomHeader>
+            </Border>
 
             <Grid Grid.Row="1" Name="ExpandableGrid" RowDefinitions="Auto,Auto,*" Margin="12,0,12,8">
                 <Border IsVisible="{Binding HasDescriptions}" Margin="0,10,0,0"

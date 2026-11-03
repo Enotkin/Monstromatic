@@ -45,7 +45,7 @@ public class QualityLevelsViewModel : ViewModelBase
         {
             if (Qualities.Count == 0)
             {
-                return "Добавьте хотя бы одно качество монстра";
+                return "Добавьте хотя бы один тип монстра";
             }
 
             return CanSave ? string.Empty : "Исправьте отмеченные строки";

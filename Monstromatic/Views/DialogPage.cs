@@ -26,14 +26,18 @@ public abstract class DialogPage<TResult> : UserControl
 
     public async Task<TResult> ShowDialogAsync(Window owner, string title, double width, double height)
     {
+        var header = new DialogHeader();
+        DockPanel.SetDock(header, Dock.Top);
+        var layout = new DockPanel { Children = { header, this } };
         var window = new Window
         {
             Title = title,
-            Content = this,
+            Classes = { "dialog" },
+            Content = layout,
             Width = width,
-            Height = height,
+            Height = height + header.Height,
             MinWidth = 360,
-            MinHeight = 230,
+            MinHeight = 230 + header.Height,
             ShowInTaskbar = false,
             WindowStartupLocation = WindowStartupLocation.CenterOwner
         };

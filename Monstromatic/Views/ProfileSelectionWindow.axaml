@@ -1,11 +1,12 @@
 <Window xmlns="https://github.com/avaloniaui"
+        xmlns:views="clr-namespace:Monstromatic.Views"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
         d:DesignWidth="490"
         d:DesignHeight="460"
-        x:Class="Monstromatic.Views.ProfileSelectionWindow"
+        x:Class="Monstromatic.Views.ProfileSelectionWindow" Classes="dialog"
         Title="Monstromatic — выбор профиля"
         Width="490"
         Height="460"
@@ -14,81 +15,97 @@
         CanResize="True"
         WindowStartupLocation="CenterScreen">
 
-    <Panel x:Name="Pages">
-        <Grid RowDefinitions="Auto,*,Auto,Auto" Margin="22">
-            <StackPanel Grid.Row="0" Spacing="6" Margin="0,0,0,16">
-                <TextBlock Classes="overline" Text="ПРОФИЛИ" />
-                <TextBlock Text="Выбор профиля"
-                           FontSize="24"
-                           FontWeight="SemiBold"
-                           TextWrapping="Wrap" />
-                <TextBlock Text="У каждого профиля свои стартовые уровни, скиллы, особенности и бестиарий."
-                           Foreground="{DynamicResource MutedBrush}"
-                           TextWrapping="Wrap" />
-            </StackPanel>
+    <DockPanel>
+        <views:DialogHeader DockPanel.Dock="Top" />
+        <Panel x:Name="Pages">
+            <Grid RowDefinitions="Auto,*,Auto,Auto" Margin="22">
+                <StackPanel Grid.Row="0" Spacing="6" Margin="0,0,0,16">
+                    <TextBlock Classes="overline" Text="ПРОФИЛИ" />
+                    <TextBlock Text="Выбор профиля"
+                               FontSize="24"
+                               FontWeight="SemiBold"
+                               TextWrapping="Wrap" />
+                    <TextBlock Text="У каждого профиля свои стартовые уровни, скиллы, особенности и бестиарий."
+                               Foreground="{DynamicResource MutedBrush}"
+                               TextWrapping="Wrap" />
+                </StackPanel>
 
-            <ListBox Grid.Row="1"
-                     Background="Transparent" BorderThickness="0"
-                     ItemsSource="{Binding Profiles}"
-                     SelectedItem="{Binding SelectedProfile}">
-                <ListBox.Styles>
-                    <Style Selector="Border.profile">
-                        <Setter Property="Background" Value="{DynamicResource PanelBrush}" />
-                        <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
-                    </Style>
-                    <Style Selector="ListBoxItem:pointerover Border.profile">
-                        <Setter Property="Background" Value="{DynamicResource RaisedBrush}" />
-                    </Style>
-                    <Style Selector="ListBoxItem:selected Border.profile">
-                        <Setter Property="Background" Value="{DynamicResource RaisedBrush}" />
-                        <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
-                    </Style>
-                    <Style Selector="ListBoxItem">
-                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-                        <Setter Property="Template">
-                            <ControlTemplate>
-                                <ContentPresenter Background="Transparent" Content="{TemplateBinding Content}"
-                                                  ContentTemplate="{TemplateBinding ContentTemplate}"
-                                                  HorizontalContentAlignment="Stretch" />
-                            </ControlTemplate>
-                        </Setter>
-                    </Style>
-                </ListBox.Styles>
-                <ListBox.ItemTemplate>
-                    <DataTemplate>
-                        <Border Classes="profile" Margin="2"
-                                Padding="14,12"
-                                BorderThickness="1"
-                                CornerRadius="8">
-                            <TextBlock Text="{Binding Name}"
-                                       FontSize="16"
-                                       TextWrapping="Wrap" />
-                        </Border>
-                    </DataTemplate>
-                </ListBox.ItemTemplate>
-            </ListBox>
+                <ListBox Grid.Row="1"
+                         Background="Transparent" BorderThickness="0"
+                         ItemsSource="{Binding Profiles}"
+                         SelectedItem="{Binding SelectedProfile}">
+                    <ListBox.Styles>
+                        <Style Selector="Border.profile">
+                            <Setter Property="Background" Value="{DynamicResource PanelBrush}" />
+                            <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+                        </Style>
+                        <Style Selector="ListBoxItem PathIcon.selection">
+                            <Setter Property="IsVisible" Value="False" />
+                        </Style>
+                        <Style Selector="ListBoxItem:selected PathIcon.selection">
+                            <Setter Property="IsVisible" Value="True" />
+                        </Style>
+                        <Style Selector="ListBoxItem:pointerover Border.profile">
+                            <Setter Property="Background" Value="{DynamicResource RaisedBrush}" />
+                        </Style>
+                        <Style Selector="ListBoxItem:selected Border.profile">
+                            <Setter Property="Background" Value="{DynamicResource RaisedBrush}" />
+                            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                        </Style>
+                        <Style Selector="ListBoxItem:selected /template/ ContentPresenter,
+                                         ListBoxItem:pointerover /template/ ContentPresenter">
+                            <Setter Property="Background" Value="Transparent" />
+                        </Style>
+                        <Style Selector="ListBoxItem">
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                            <Setter Property="Template">
+                                <ControlTemplate>
+                                    <ContentPresenter Background="Transparent" Content="{TemplateBinding Content}"
+                                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                      HorizontalContentAlignment="Stretch" />
+                                </ControlTemplate>
+                            </Setter>
+                        </Style>
+                    </ListBox.Styles>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Classes="profile" Margin="2"
+                                    Padding="14,12"
+                                    BorderThickness="1"
+                                    CornerRadius="8">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                    <TextBlock Text="{Binding Name}" FontSize="16" TextWrapping="Wrap" />
+                                    <PathIcon Grid.Column="1" Classes="selection" Width="14" Height="12"
+                                              Foreground="{DynamicResource AccentBrush}"
+                                              Data="M0,6 L2,4 L5,7 L12,0 L14,2 L5,11 Z" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
 
-            <CheckBox Grid.Row="2"
-                      Margin="2,12,0,0"
-                      Content="Запомнить выбор"
-                      IsChecked="{Binding RememberChoice}"
-                      ToolTip.Tip="При следующем запуске программа сразу откроет этот профиль" />
+                <CheckBox Classes="remember" Grid.Row="2"
+                          Margin="2,12,0,0"
+                          Content="Запомнить выбор"
+                          IsChecked="{Binding RememberChoice}"
+                          ToolTip.Tip="При следующем запуске программа сразу откроет этот профиль" />
 
-            <StackPanel Grid.Row="3"
-                        Orientation="Horizontal"
-                        HorizontalAlignment="Right"
-                        Spacing="9"
-                        Margin="0,14,0,0">
-                <Button MinWidth="150"
-                        Height="36"
-                        Content="Создать профиль"
-                        Click="CreateButton_OnClick" />
-                <Button Classes="primary" MinWidth="100"
-                        Height="36"
-                        Content="Открыть"
-                        IsEnabled="{Binding CanOpen}"
-                        Click="OpenButton_OnClick" />
-            </StackPanel>
-        </Grid>
-    </Panel>
+                <StackPanel Grid.Row="3"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            Spacing="9"
+                            Margin="0,14,0,0">
+                    <Button MinWidth="150"
+                            Height="36"
+                            Content="Создать профиль"
+                            Click="CreateButton_OnClick" />
+                    <Button Classes="primary" MinWidth="100"
+                            Height="36"
+                            Content="Открыть"
+                            IsEnabled="{Binding CanOpen}"
+                            Click="OpenButton_OnClick" />
+                </StackPanel>
+            </Grid>
+        </Panel>
+    </DockPanel>
 </Window>

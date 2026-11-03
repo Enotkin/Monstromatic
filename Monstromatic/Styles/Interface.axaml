@@ -20,19 +20,19 @@
     <Style Selector="Button.primary">
         <Setter Property="Background" Value="{DynamicResource AccentFillBrush}" />
         <Setter Property="Foreground" Value="White" />
-        <Setter Property="BorderBrush" Value="#8C6CAC" />
+        <Setter Property="BorderBrush" Value="#785995" />
         <Setter Property="FontWeight" Value="SemiBold" />
     </Style>
     <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter,
                     ToggleButton:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-        <Setter Property="Background" Value="#43374F" />
-        <Setter Property="BorderBrush" Value="#796389" />
+        <Setter Property="Background" Value="#372D43" />
+        <Setter Property="BorderBrush" Value="#6D597E" />
     </Style>
     <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-        <Setter Property="Background" Value="#78579A" />
+        <Setter Property="Background" Value="#674782" />
     </Style>
     <Style Selector="Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
-        <Setter Property="Background" Value="#4D3A61" />
+        <Setter Property="Background" Value="#402F53" />
     </Style>
     <Style Selector="TextBox, ComboBox, NumericUpDown">
         <Setter Property="Background" Value="{DynamicResource PanelBrush}" />

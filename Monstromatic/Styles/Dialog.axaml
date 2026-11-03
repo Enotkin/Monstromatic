@@ -1,0 +1,66 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Style Selector="Window.dialog">
+        <Setter Property="SystemDecorations" Value="BorderOnly" />
+        <Setter Property="ExtendClientAreaToDecorationsHint" Value="True" />
+        <Setter Property="ExtendClientAreaChromeHints" Value="NoChrome" />
+        <Setter Property="ExtendClientAreaTitleBarHeightHint" Value="0" />
+    </Style>
+    <Style Selector="Window.dialog Button.dialog-close:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="#653D50" />
+    </Style>
+    <Style Selector="Window.dialog TextBox, Window.dialog NumericUpDown, Window.dialog ComboBox">
+        <Setter Property="Background" Value="{DynamicResource CanvasBrush}" />
+        <Setter Property="CornerRadius" Value="6" />
+    </Style>
+    <Style Selector="Window.dialog ComboBoxItem">
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="CornerRadius" Value="5" />
+        <Setter Property="Padding" Value="10,5" />
+    </Style>
+    <Style Selector="Window.dialog ComboBox /template/ Popup > Border">
+        <Setter Property="Background" Value="{DynamicResource PanelBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+        <Setter Property="CornerRadius" Value="7" />
+        <Setter Property="Padding" Value="4" />
+    </Style>
+    <Style Selector="Window.dialog ComboBoxItem:pointerover /template/ ContentPresenter,
+                    Window.dialog ComboBoxItem:selected /template/ ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource RaisedBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+    </Style>
+    <Style Selector="Window.dialog CheckBox.remember">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10" Background="Transparent" MinHeight="30">
+                    <Border Name="CheckSurface" Width="20" Height="20" VerticalAlignment="Center"
+                            BorderThickness="1" CornerRadius="5">
+                        <Path Name="Tick" Width="12" Height="10" Stretch="Uniform"
+                              StrokeThickness="2" Stroke="White" Data="M1,5 L5,9 L13,1" />
+                    </Border>
+                    <ContentPresenter Grid.Column="1" Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      VerticalAlignment="Center" />
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="CheckBox.remember /template/ Border#CheckSurface">
+        <Setter Property="Background" Value="{DynamicResource PanelBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+    </Style>
+    <Style Selector="CheckBox.remember:checked /template/ Border#CheckSurface">
+        <Setter Property="Background" Value="{DynamicResource AccentFillBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+    </Style>
+    <Style Selector="CheckBox.remember /template/ Path#Tick">
+        <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="CheckBox.remember:checked /template/ Path#Tick">
+        <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="CheckBox.remember:pointerover /template/ Border#CheckSurface,
+                    CheckBox.remember:focus-visible /template/ Border#CheckSurface">
+        <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+    </Style>
+</Styles>

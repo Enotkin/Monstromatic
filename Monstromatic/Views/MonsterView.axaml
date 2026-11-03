@@ -15,28 +15,39 @@
             <Setter Property="BorderThickness" Value="0" />
             <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
         </Style>
+        <Style Selector="Button.collapse">
+            <Setter Property="Width" Value="26" />
+            <Setter Property="Height" Value="26" />
+            <Setter Property="CornerRadius" Value="13" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Background" Value="{DynamicResource PanelBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource GroupAccentBrush}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
     </UserControl.Styles>
 
     <Grid ClipToBounds="False">
         <Border Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource LineBrush}"
                 BorderThickness="1" CornerRadius="10" ClipToBounds="False">
             <DockPanel ClipToBounds="False">
-                <Border DockPanel.Dock="Top" Background="{StaticResource RaisedBrush}" CornerRadius="9,9,0,0"
+                <Border DockPanel.Dock="Top" Background="{DynamicResource GroupCardBrush}" CornerRadius="9,9,0,0"
                         Padding="5,6,7,6">
                     <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="4">
-                        <Button Name="HideButton" Classes="card-action" Click="ChangeExpandState"
-                                AutomationProperties.Name="Свернуть или раскрыть скиллы"
-                                ToolTip.Tip="Свернуть или раскрыть скиллы">
-                            <Button.RenderTransform>
-                                <RotateTransform Angle="0">
-                                    <RotateTransform.Transitions>
-                                        <Transitions>
-                                            <DoubleTransition Property="Angle" Duration="0:0:0.14" />
-                                        </Transitions>
-                                    </RotateTransform.Transitions>
-                                </RotateTransform>
-                            </Button.RenderTransform>
-                            <Path Data="M 1 7 L 6 2 L 11 7" Stroke="{StaticResource AccentBrush}" StrokeThickness="1.8" />
+                        <Button Name="HideButton" Classes="collapse" Click="ChangeExpandState"
+                                AutomationProperties.Name="Свернуть карточку монстра"
+                                ToolTip.Tip="Свернуть карточку монстра">
+                            <Path Name="CollapseChevron" Data="M 1 7 L 6 2 L 11 7"
+                                  Stroke="{DynamicResource GroupAccentBrush}" StrokeThickness="1.8">
+                                <Path.RenderTransform>
+                                    <RotateTransform Angle="0">
+                                        <RotateTransform.Transitions>
+                                            <Transitions>
+                                                <DoubleTransition Property="Angle" Duration="0:0:0.14" />
+                                            </Transitions>
+                                        </RotateTransform.Transitions>
+                                    </RotateTransform>
+                                </Path.RenderTransform>
+                            </Path>
                         </Button>
                         <Border Grid.Column="1" Background="Transparent" PointerPressed="MonsterName_OnPointerPressed"
                                 ToolTip.Tip="Дважды щёлкните, чтобы изменить название">
@@ -48,7 +59,7 @@
                                            VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
                                            FontSize="15" FontWeight="SemiBold" />
                                 <TextBox Grid.Column="1" Name="MonsterNameEditor" Text="{Binding EditableName, Mode=TwoWay}"
-                                         MinWidth="0" Padding="3,1" IsVisible="False"
+                                         MinWidth="0" Padding="3,1" VerticalContentAlignment="Center" IsVisible="False"
                                          LostFocus="MonsterNameEditor_OnLostFocus" KeyDown="MonsterNameEditor_OnKeyDown" />
                             </Grid>
                         </Border>

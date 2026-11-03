@@ -44,28 +44,41 @@ public partial class EncounterView : ReactiveWindow<EncounterViewModel>
 
     private void AddColorChoices()
     {
+        const uint violet = 0xFFC4A1F2;
         (string Name, uint Color)[] colors =
         [
-            ("Графитовый", 0xFF645B70), ("Белый", 0xFFEBE6EE), ("Красный", 0xFFEA8991),
+            ("Графитовый", 0xFFADB0BE), ("Белый", 0xFFF0ECF3), ("Красный", 0xFFFF858D),
             ("Голубой", 0xFF81C8FE), ("Жёлтый", 0xFFFFE87E), ("Оранжевый", 0xFFFFB180),
-            ("Розовый", 0xFFFF9BDC), ("Фиолетовый", 0xFFBB96F3), ("Зелёный", 0xFF94DCA3)
+            ("Розовый", 0xFFFF9BDC), ("Фиолетовый", violet), ("Зелёный", 0xFF94DCA3)
         ];
 
+        ApplyGroupColor(Color.FromUInt32(violet));
         foreach (var (name, color) in colors)
         {
             var brush = new SolidColorBrush(color);
             var item = new MenuItem
             {
-                Header = name, ToggleType = MenuItemToggleType.Radio, GroupName = "EncounterColor",
+                Header = name, ToggleType = MenuItemToggleType.Radio, GroupName = "EncounterColor", IsChecked = color == violet,
                 Icon = new Border { Width = 12, Height = 12, CornerRadius = new CornerRadius(4), Background = brush }
             };
-            item.Click += (_, _) =>
-            {
-                EncounterFrame.BorderBrush = brush;
-                LevelBadge.BorderBrush = brush;
-            };
+            item.Click += (_, _) => ApplyGroupColor(brush.Color);
             ColorMenu.Items.Add(item);
         }
+    }
+
+    private void ApplyGroupColor(Color color)
+    {
+        Resources["GroupAccentBrush"] = new SolidColorBrush(color);
+        Resources["GroupHeaderBrush"] = Tint(color, 0.38);
+        Resources["GroupCardBrush"] = Tint(color, 0.19);
+    }
+
+    private static SolidColorBrush Tint(Color accent, double strength)
+    {
+        // Mix into the dark surface to keep the light type legible for every swatch.
+        var surface = Color.FromRgb(26, 23, 33);
+        byte Mix(byte value, byte background) => (byte)Math.Round(value * strength + background * (1 - strength));
+        return new SolidColorBrush(Color.FromRgb(Mix(accent.R, surface.R), Mix(accent.G, surface.G), Mix(accent.B, surface.B)));
     }
 
     private Task DoShowBestiaryMessage(IInteractionContext<string, Unit> interactionContext)
@@ -80,7 +93,7 @@ public partial class EncounterView : ReactiveWindow<EncounterViewModel>
             }
         };
 
-        Dispatcher.UIThread.Post(() => flyout.ShowAt(EncounterHeader));
+        Dispatcher.UIThread.Post(() => flyout.ShowAt(GroupActionsButton));
         interactionContext.SetOutput(Unit.Default);
         return Task.CompletedTask;
     }
