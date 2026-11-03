@@ -34,7 +34,7 @@ public partial class ProfileSelectionWindow : Window
             return;
         }
 
-        var nameWindow = new ProfileNameWindow
+        var namePage = new ProfileNamePage
         {
             DataContext = new ProfileNameViewModel(
                 "Название нового профиля",
@@ -42,7 +42,7 @@ public partial class ProfileSelectionWindow : Window
                 viewModel.Profiles.Select(profile => profile.Name))
         };
 
-        var name = await nameWindow.ShowDialog<string?>(this);
+        var name = await namePage.ShowInsideAsync(this, Pages);
         if (name is null)
         {
             return;

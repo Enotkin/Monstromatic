@@ -14,11 +14,13 @@ public partial class FeatureViewModel : ViewModelBase
 {
     public readonly MonsterFeature Feature;
     private readonly IFeatureController _featureController;
-    private readonly IReadOnlyCollection<SkillDefinition> _skillDefinitions;
 
     public string Key => Feature.Key;
 
-    public string DisplayName => FeatureDisplayNameFormatter.Format(Feature, _skillDefinitions);
+    public string Title { get; }
+    public string Details { get; }
+    public bool HasDetails => Details.Length != 0;
+    public string DisplayName => HasDetails ? $"{Title} {Details}" : Title;
 
     public bool HasComment => !string.IsNullOrWhiteSpace(Feature.Description);
 
@@ -34,7 +36,7 @@ public partial class FeatureViewModel : ViewModelBase
     {
         Feature = feature;
         _featureController = featureController;
-        _skillDefinitions = (skillDefinitions ?? []).ToArray();
+        (Title, Details) = FeatureDisplayNameFormatter.FormatParts(feature, skillDefinitions ?? []);
 
         var canAddFeature = _featureController.SelectedFeatures
             .Connect()

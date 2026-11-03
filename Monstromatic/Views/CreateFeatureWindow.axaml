@@ -26,44 +26,42 @@
             <Setter Property="HorizontalAlignment" Value="Right" />
             <Setter Property="VerticalAlignment" Value="Center" />
         </Style>
-        <Style Selector="Button.icon-button">
-            <Setter Property="Width" Value="44" />
-            <Setter Property="Height" Value="38" />
-            <Setter Property="CornerRadius" Value="4" />
-        </Style>
     </Window.Styles>
 
     <Grid RowDefinitions="Auto,*,Auto" Margin="22">
         <StackPanel Grid.Row="0" Spacing="6" Margin="0,0,0,18">
+            <TextBlock Classes="overline" Text="МАСТЕРСКАЯ · ОСОБЕННОСТИ" />
             <TextBlock Text="Создать особенность"
-                       FontSize="22"
+                       FontSize="24"
                        FontWeight="SemiBold" />
-            <TextBlock Text="Задайте название и нужные модификаторы"
-                       Opacity="0.72" />
         </StackPanel>
 
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
             <StackPanel Spacing="14" Margin="0,0,8,8">
                 <StackPanel Spacing="5">
-                    <TextBlock Classes="form-label" Text="Название особенности" />
+                    <TextBlock Classes="form-label" Text="Название" />
                     <TextBox Text="{Binding Name}"
-                             Watermark="Например: Каменная броня"
+                             Watermark="Например, каменная броня"
                              MaxLength="120" />
                     <TextBlock Text="{Binding NameValidationMessage}"
+                               IsVisible="{Binding NameValidationMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
                                Foreground="#E98B8B"
                                FontSize="12" />
                 </StackPanel>
 
-                <ComboBox ItemsSource="{Binding AvailableModifierOptions}"
-                          SelectedItem="{Binding SelectedModifierOption}"
-                          IsEnabled="{Binding CanAddModifier}"
-                          PlaceholderText="Добавить модификатор">
-                    <ComboBox.ItemTemplate>
-                        <DataTemplate>
-                            <TextBlock Text="{Binding DisplayName}" />
-                        </DataTemplate>
-                    </ComboBox.ItemTemplate>
-                </ComboBox>
+                <StackPanel Spacing="5">
+                    <TextBlock Classes="form-label" Text="Модификаторы" />
+                    <ComboBox ItemsSource="{Binding AvailableModifierOptions}" HorizontalAlignment="Stretch"
+                              SelectedItem="{Binding SelectedModifierOption}"
+                              IsEnabled="{Binding CanAddModifier}"
+                              PlaceholderText="Добавить модификатор">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding DisplayName}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </StackPanel>
 
                 <ItemsControl ItemsSource="{Binding Modifiers}">
                     <ItemsControl.ItemTemplate>
@@ -93,7 +91,7 @@
                                         Command="{Binding RemoveCommand}"
                                         ToolTip.Tip="Убрать модификатор">
                                     <Path Data="M 2 2 L 12 12 M 12 2 L 2 12"
-                                          Stroke="{StaticResource ThemeControlHighlightLowBrush}"
+                                          Stroke="{StaticResource MutedBrush}"
                                           StrokeThickness="2" />
                                 </Button>
                                 <TextBlock Grid.Row="1"
@@ -109,7 +107,7 @@
                 </ItemsControl>
 
                 <StackPanel Spacing="5">
-                    <TextBlock Classes="form-label" Text="Добавить комментарий" />
+                    <TextBlock Classes="form-label" Text="Комментарий" />
                     <TextBox Text="{Binding Comment}"
                              Watermark="Введите комментарий"
                              AcceptsReturn="True"
@@ -125,25 +123,9 @@
                     HorizontalAlignment="Right"
                     Spacing="9"
                     Margin="0,16,0,0">
-            <Button Classes="icon-button"
-                    IsEnabled="{Binding CanSave}"
-                    Click="SaveButton_OnClick"
-                    ToolTip.Tip="Сохранить">
-                <Path Width="18"
-                      Height="14"
-                      Data="M 1 7 L 6 12 L 17 1"
-                      Stroke="{StaticResource ThemeControlHighlightLowBrush}"
-                      StrokeThickness="2.2" />
-            </Button>
-            <Button Classes="icon-button"
-                    Click="CancelButton_OnClick"
-                    ToolTip.Tip="Закрыть без сохранения">
-                <Path Width="16"
-                      Height="16"
-                      Data="M 1 1 L 15 15 M 15 1 L 1 15"
-                      Stroke="{StaticResource ThemeControlHighlightLowBrush}"
-                      StrokeThickness="2" />
-            </Button>
+            <Button Content="Отмена" IsCancel="True" Click="CancelButton_OnClick" />
+            <Button Classes="primary" Content="Создать особенность"
+                    IsEnabled="{Binding CanSave}" Click="SaveButton_OnClick" />
         </StackPanel>
     </Grid>
 </Window>

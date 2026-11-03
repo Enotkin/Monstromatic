@@ -27,13 +27,8 @@ public partial class AboutWindow : Window
     private void InitializeComponent()
     {
         AvaloniaXamlLoader.Load(this);
-        var infoTextBlock = this.FindControl<TextBlock>("InfoTextBlock");
-        infoTextBlock.Text = $"Monstromatic 👾 2023\r\nversion {GetVersion()}";
-    }
-    
-    private string GetVersion()
-    {
-        return GetType().Assembly.GetName().Version?.ToString();
+        this.GetControl<TextBlock>("InfoTextBlock").Text =
+            $"Версия {GetType().Assembly.GetName().Version?.ToString(3)}";
     }
 
     private void CloseButton_OnClick(object sender, RoutedEventArgs e)

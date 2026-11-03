@@ -15,21 +15,14 @@
         ShowInTaskbar="False"
         WindowStartupLocation="CenterOwner">
 
-    <Window.Styles>
-        <Style Selector="Button.icon-button">
-            <Setter Property="Width" Value="44" />
-            <Setter Property="Height" Value="38" />
-            <Setter Property="CornerRadius" Value="4" />
-        </Style>
-    </Window.Styles>
-
     <Grid RowDefinitions="Auto,*,Auto,Auto" Margin="22">
         <StackPanel Grid.Row="0" Spacing="6" Margin="0,0,0,18">
+            <TextBlock Classes="overline" Text="НАСТРОЙКИ ПРОФИЛЯ" />
             <TextBlock Text="Стартовые уровни"
-                       FontSize="22"
+                       FontSize="24"
                        FontWeight="SemiBold" />
-            <TextBlock Text="Качества монстра и уровень, с которого такой монстр начинается"
-                       Opacity="0.72"
+            <TextBlock Text="Укажите начальный уровень для каждого качества монстра."
+                       Foreground="{DynamicResource MutedBrush}"
                        TextWrapping="Wrap" />
         </StackPanel>
 
@@ -39,9 +32,10 @@
                     <DataTemplate>
                         <Border Margin="0,0,0,8"
                                 Padding="12,10"
-                                BorderBrush="{StaticResource ThemeControlHighlightLowBrush}"
+                                Background="{DynamicResource PanelBrush}"
+                                BorderBrush="{DynamicResource LineBrush}"
                                 BorderThickness="1"
-                                CornerRadius="4">
+                                CornerRadius="8">
                             <Grid ColumnDefinitions="*,Auto,Auto" RowDefinitions="Auto,Auto">
                                 <TextBox Grid.Row="0"
                                          Grid.Column="0"
@@ -72,13 +66,14 @@
                                         Command="{Binding RemoveCommand}"
                                         ToolTip.Tip="Убрать качество">
                                     <Path Data="M 2 2 L 12 12 M 12 2 L 2 12"
-                                          Stroke="{StaticResource ThemeControlHighlightLowBrush}"
+                                          Stroke="{DynamicResource MutedBrush}"
                                           StrokeThickness="2" />
                                 </Button>
                                 <TextBlock Grid.Row="1"
                                            Grid.Column="0"
                                            Grid.ColumnSpan="3"
                                            Margin="0,6,0,0"
+                                           IsVisible="{Binding ValidationMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
                                            Text="{Binding ValidationMessage}"
                                            Foreground="#E98B8B"
                                            FontSize="12"
@@ -95,15 +90,9 @@
                 Margin="0,6,8,0"
                 HorizontalAlignment="Stretch"
                 HorizontalContentAlignment="Center"
-                CornerRadius="4"
+                CornerRadius="8"
                 Command="{Binding AddQualityCommand}"
-                ToolTip.Tip="Добавить качество">
-            <Path Width="16"
-                  Height="16"
-                  Data="M 8 1 L 8 15 M 1 8 L 15 8"
-                  Stroke="{StaticResource ThemeControlHighlightLowBrush}"
-                  StrokeThickness="2" />
-        </Button>
+                Content="+  Добавить качество" />
 
         <Grid Grid.Row="3" ColumnDefinitions="*,Auto" Margin="0,16,0,0">
             <TextBlock Grid.Column="0"
@@ -113,25 +102,9 @@
                        FontSize="12"
                        TextWrapping="Wrap" />
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="9">
-                <Button Classes="icon-button"
-                        IsEnabled="{Binding CanSave}"
-                        Click="SaveButton_OnClick"
-                        ToolTip.Tip="{Binding ConfirmButtonTooltip}">
-                    <Path Width="18"
-                          Height="14"
-                          Data="M 1 7 L 6 12 L 17 1"
-                          Stroke="{StaticResource ThemeControlHighlightLowBrush}"
-                          StrokeThickness="2.2" />
-                </Button>
-                <Button Classes="icon-button"
-                        Click="CancelButton_OnClick"
-                        ToolTip.Tip="Закрыть без сохранения">
-                    <Path Width="16"
-                          Height="16"
-                          Data="M 1 1 L 15 15 M 15 1 L 1 15"
-                          Stroke="{StaticResource ThemeControlHighlightLowBrush}"
-                          StrokeThickness="2" />
-                </Button>
+                <Button Height="36" Padding="14,0" Content="Отмена" Click="CancelButton_OnClick" />
+                <Button Height="36" Padding="14,0" Classes="primary" Content="{Binding ConfirmButtonTooltip}"
+                        IsEnabled="{Binding CanSave}" Click="SaveButton_OnClick" />
             </StackPanel>
         </Grid>
     </Grid>

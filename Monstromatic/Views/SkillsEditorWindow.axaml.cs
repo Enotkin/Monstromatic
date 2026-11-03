@@ -50,13 +50,13 @@ public partial class SkillsEditorWindow : Window
         var blocked = viewModel.GetBlockedFeaturesMessage();
         if (blocked is not null)
         {
-            var message = MessageWindow.Info(
+            var message = new MessagePage(
                 "Удаление скиллов",
                 "Эти скиллы пока нельзя удалить",
                 "От них зависят особенности, которые уже используют монстры из бестиария.",
                 blocked);
 
-            await message.ShowDialog(this);
+            await message.ShowInsideAsync(this, Pages);
             return false;
         }
 
@@ -67,14 +67,14 @@ public partial class SkillsEditorWindow : Window
             return true;
         }
 
-        var confirmation = MessageWindow.Confirmation(
+        var confirmation = new MessagePage(
             "Удаление скиллов",
             "Эти особенности перестанут работать",
             "Они настроены на скиллы, которых больше не будет в наборе.",
             warning,
             "Удалить особенности");
 
-        return await confirmation.ShowDialog<bool>(this);
+        return await confirmation.ShowInsideAsync(this, Pages);
     }
 
     private void CancelButton_OnClick(object? sender, RoutedEventArgs e)

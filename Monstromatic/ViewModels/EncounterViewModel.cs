@@ -26,6 +26,7 @@ public partial class EncounterViewModel : ViewModelBase
         _encounter = encounter;
         _bestiaryService = bestiaryService;
         CanAddToBestiary = canAddToBestiary;
+        DescriptiveFeatures = encounter.Features.Where(f => !string.IsNullOrWhiteSpace(f.Description)).ToArray();
         Monsters = new ObservableCollection<MonsterViewModel>(
             _encounter.Monsters.Select(CreateMonsterViewModel));
         
@@ -52,8 +53,9 @@ public partial class EncounterViewModel : ViewModelBase
     }
     public ObservableCollection<MonsterViewModel> Monsters { get; set; }
     
-    public IEnumerable<MonsterFeature> DescriptiveFeatures =>
-        _encounter.Features.Where(f => !string.IsNullOrEmpty(f.Description));
+    public IReadOnlyList<MonsterFeature> DescriptiveFeatures { get; }
+
+    public bool HasDescriptions => DescriptiveFeatures.Count > 0;
     
     private void MonstersOnCollectionChanged(object sender, NotifyCollectionChangedEventArgs e) => MonsterCreated.Handle(Unit.Default);
 
@@ -73,7 +75,7 @@ public partial class EncounterViewModel : ViewModelBase
         }
         var removingMonsterViewModel = GetMonsterViewModelForRemoving(monsterId);
         Monsters.Remove(removingMonsterViewModel);
-        _encounter.RemoveMonster(monsterId);
+        _encounter.RemoveMonster(removingMonsterViewModel.Id);
     }
 
     [ReactiveCommand]
@@ -106,7 +108,7 @@ public partial class EncounterViewModel : ViewModelBase
     private MonsterViewModel GetMonsterViewModelForRemoving(Guid monsterId)
     {
         return monsterId == Guid.Empty 
-            ? Monsters.OrderBy(m => m.Name.Last()).Last()   
+            ? Monsters[^1]
             : Monsters.First(m => m.Id == monsterId);
     }
 

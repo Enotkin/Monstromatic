@@ -11,9 +11,20 @@ public static class FeatureDisplayNameFormatter
         MonsterFeature feature,
         IEnumerable<SkillDefinition> skillDefinitions)
     {
+        var (title, details) = FormatParts(feature, skillDefinitions);
+        return details.Length == 0 ? title : $"{title} {details}";
+    }
+
+    public static (string Title, string Details) FormatParts(
+        MonsterFeature feature,
+        IEnumerable<SkillDefinition> skillDefinitions)
+    {
         if (!feature.Key.StartsWith("User_", StringComparison.Ordinal))
         {
-            return feature.DisplayName;
+            // Older catalogues include bracketed notes and modifiers in the name itself.
+            var label = feature.DisplayName ?? string.Empty;
+            var separator = label.IndexOf(" [", StringComparison.Ordinal);
+            return separator > 0 ? (label[..separator], label[(separator + 1)..]) : (label, string.Empty);
         }
 
         var skillNames = skillDefinitions.ToDictionary(skill => skill.Tag, skill => skill.Name);
@@ -34,8 +45,6 @@ public static class FeatureDisplayNameFormatter
             return $"{skillName} ×{value}";
         }));
 
-        return modifiers.Count == 0
-            ? name
-            : $"{name} {string.Join(" + ", modifiers)}";
+        return (name, string.Join(" + ", modifiers));
     }
 }

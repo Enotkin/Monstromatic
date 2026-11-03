@@ -53,8 +53,8 @@ namespace Monstromatic.Views
         private async Task DoShowMessage(IInteractionContext<MessageRequest, Unit> interactionContext)
         {
             var message = interactionContext.Input;
-            var dialog = MessageWindow.Info(message.Title, message.Heading, message.Subtitle, message.Body);
-            await dialog.ShowDialog(this);
+            var page = new MessagePage(message.Title, message.Heading, message.Subtitle, message.Body);
+            await page.ShowDialogAsync(this, message.Title, 500, 330);
             interactionContext.SetOutput(Unit.Default);
         }
 
@@ -83,11 +83,11 @@ namespace Monstromatic.Views
         private async Task DoShowProfileNameDialog(
             IInteractionContext<ProfileNameViewModel, string?> interactionContext)
         {
-            var dialog = new ProfileNameWindow
+            var page = new ProfileNamePage
             {
                 DataContext = interactionContext.Input
             };
-            var result = await dialog.ShowDialog<string?>(this);
+            var result = await page.ShowDialogAsync(this, "Профиль", 460, 245);
             interactionContext.SetOutput(result);
         }
 

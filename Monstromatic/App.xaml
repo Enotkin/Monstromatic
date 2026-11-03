@@ -10,13 +10,18 @@
 
   <Application.Resources>
     <dvm:DesignVmLocator x:Key="DesignVmLocator"/>
-    <SolidColorBrush x:Key="MonstromaticAccent" Color="#553399"></SolidColorBrush>
+    <SolidColorBrush x:Key="CanvasBrush" Color="#18151E" />
+    <SolidColorBrush x:Key="PanelBrush" Color="#23202B" />
+    <SolidColorBrush x:Key="RaisedBrush" Color="#302A39" />
+    <SolidColorBrush x:Key="LineBrush" Color="#463C52" />
+    <SolidColorBrush x:Key="InkBrush" Color="#F4EFF8" />
+    <SolidColorBrush x:Key="MutedBrush" Color="#B8ADC3" />
+    <SolidColorBrush x:Key="AccentBrush" Color="#C3A2F5" />
+    <SolidColorBrush x:Key="AccentFillBrush" Color="#654886" />
   </Application.Resources>
 
   <Application.Styles>
     <SimpleTheme />
-    <Style Selector="Window">
-      <Setter Property="Icon" Value="/Assets/monstromatic.ico" />
-    </Style>
+    <StyleInclude Source="/Styles/Interface.axaml" />
   </Application.Styles>
 </Application>

@@ -31,8 +31,9 @@ public partial class MainWindowViewModel : ViewModelBase
     private readonly IAppSettingsProvider _settingsProvider;
     private readonly IBestiaryService _bestiaryService;
     private readonly IProfileService _profileService;
-    private IReadOnlyCollection<FeatureCategoryViewModel> _featureCategories = [];
+    private IReadOnlyList<WorkspaceSection> _workspaceSections = [];
 
+    [Reactive] private WorkspaceSection? _selectedSection;
     [Reactive] private string? _name;
     [Reactive] private string? _selectedQuality;
     [Reactive] private BestiaryEntry? _selectedBestiaryEntry;
@@ -66,6 +67,7 @@ public partial class MainWindowViewModel : ViewModelBase
             }
 
             this.RaisePropertyChanged(nameof(BestiaryEntries));
+            this.RaisePropertyChanged(nameof(EmptyBestiaryMessage));
         });
 
         var canGenerateEncounter = this
@@ -105,13 +107,13 @@ public partial class MainWindowViewModel : ViewModelBase
             DeleteSelectedFeatures,
             hasSelectedFeatures);
 
-        RebuildFeatureCategories();
+        RebuildWorkspaceSections();
     }
 
-    public IReadOnlyCollection<FeatureCategoryViewModel> FeatureCategories
+    public IReadOnlyList<WorkspaceSection> WorkspaceSections
     {
-        get => _featureCategories;
-        private set => this.RaiseAndSetIfChanged(ref _featureCategories, value);
+        get => _workspaceSections;
+        private set => this.RaiseAndSetIfChanged(ref _workspaceSections, value);
     }
 
     public IEnumerable<string> Qualities => _settingsProvider.Settings.MonsterQualities.Select(x => x.Key);
@@ -120,6 +122,10 @@ public partial class MainWindowViewModel : ViewModelBase
         .Where(MatchesBestiarySearch)
         .OrderBy(entry => entry.Name, StringComparer.CurrentCultureIgnoreCase)
         .ToArray();
+
+    public string EmptyBestiaryMessage => string.IsNullOrWhiteSpace(BestiarySearchText)
+        ? "Сохрани монстра из окна энкаунтера, и он появится здесь."
+        : "Попробуй другое имя или очисти поиск.";
 
     public ReactiveCommand<Unit, Unit> GenerateEncounterCommand { get; }
 
@@ -210,7 +216,7 @@ public partial class MainWindowViewModel : ViewModelBase
         }
 
         _settingsProvider.AddFeature(feature);
-        RebuildFeatureCategories();
+        RebuildWorkspaceSections();
     }
 
     private async Task DeleteSelectedFeatures()
@@ -248,7 +254,7 @@ public partial class MainWindowViewModel : ViewModelBase
                 _featureController.RemoveFeature(feature);
             }
 
-            RebuildFeatureCategories();
+            RebuildWorkspaceSections();
         }
 
         if (blockedFeatures.Length > 0)
@@ -492,7 +498,7 @@ public partial class MainWindowViewModel : ViewModelBase
     {
         _settingsProvider.Reload();
         ResolveMissingQualityNames();
-        RebuildFeatureCategories();
+        RebuildWorkspaceSections();
 
         // Выбранное качество могло исчезнуть при правке стартовых уровней —
         // иначе генерация монстра пошла бы за несуществующим уровнем.
@@ -529,29 +535,26 @@ public partial class MainWindowViewModel : ViewModelBase
         }
     }
 
-    private void RebuildFeatureCategories()
+    private void RebuildWorkspaceSections()
     {
         var features = GetFeatureViewModels().ToArray();
-        var categories = new List<FeatureCategoryViewModel>
+        var activeKey = SelectedSection?.Key;
+        var sections = new List<WorkspaceSection>
         {
-            new(
-                "Все особенности",
-                features,
-                canManageFeatures: true,
-                createFeatureCommand: CreateFeatureCommand,
-                deleteFeaturesCommand: DeleteFeaturesCommand)
+            new(WorkspaceSection.ManualKey, "Конструктор", features),
+            new(WorkspaceSection.BestiaryKey, "Бестиарий", []),
+            new(WorkspaceSection.LevelKey, "Уровень",
+                features.Where(feature => feature.Feature.LevelModifier != 0).ToArray())
         };
 
-        categories.Add(new(
-            "Уровень",
-            features.Where(feature => feature.Feature.LevelModifier != 0).ToArray()));
-
-        categories.AddRange(_settingsProvider.Settings.SkillDefinitions.Select(skill =>
-            new FeatureCategoryViewModel(
+        sections.AddRange(_settingsProvider.Settings.SkillDefinitions.Select(skill =>
+            new WorkspaceSection(
+                $"skill:{skill.Tag}",
                 skill.Name,
                 features.Where(feature => feature.Feature.HasSkillModifier(skill.Tag)).ToArray())));
 
-        FeatureCategories = categories;
+        WorkspaceSections = sections;
+        SelectedSection = sections.FirstOrDefault(section => section.Key == activeKey) ?? sections[0];
     }
 
     private IEnumerable<FeatureViewModel> GetFeatureViewModels()

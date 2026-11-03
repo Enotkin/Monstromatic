@@ -1,131 +1,131 @@
-﻿using System.Collections.Generic;
-using System.Windows.Input;
+using System;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Interactivity;
-using Avalonia.Media;
+using Avalonia.Media.Imaging;
+using Avalonia.Platform;
 
 namespace Monstromatic.Views;
 
 public partial class CustomHeader : UserControl
 {
-    public delegate void ToggleExpandedState(bool state);
-    public event ToggleExpandedState ExpandedStateSender;
-    
-    public delegate void CloseButtonEvent();
-    public event CloseButtonEvent CloseSender;
+    public static readonly StyledProperty<string?> HeadingProperty =
+        AvaloniaProperty.Register<CustomHeader, string?>(nameof(Heading));
 
-    public delegate void ChangeColor(IBrush brush);
-    public event ChangeColor ChangeColorSender;
+    public static readonly StyledProperty<string?> CaptionProperty =
+        AvaloniaProperty.Register<CustomHeader, string?>(nameof(Caption));
 
-    public bool IsExpanded { get; set; } = true;
-    public IBrush CurrentBrush { get; private set; }
+    public static readonly StyledProperty<Control?> ToolsProperty =
+        AvaloniaProperty.Register<CustomHeader, Control?>(nameof(Tools));
+
+    private static Bitmap? _brandMark;
+    private readonly MenuItem _minimize = new() { Header = "Свернуть", Icon = "−" };
+    private readonly MenuItem _maximize = new() { Icon = "□" };
+    private readonly MenuItem _close = new()
+    {
+        Header = "Закрыть окно", Icon = "×", InputGesture = new KeyGesture(Key.F4, KeyModifiers.Alt)
+    };
+
     public CustomHeader()
     {
         InitializeComponent();
-
-        var coloredBrushes = GetBrushes();
-        
-        FillColorSelector(coloredBrushes);
-    }
-    
-    public static readonly StyledProperty<ICommand> DecreaseLevelCommandProperty =
-        AvaloniaProperty.Register<CustomHeader, ICommand>(nameof(DecreaseLevelCommand));
-
-    public ICommand DecreaseLevelCommand
-    {
-        get => GetValue(DecreaseLevelCommandProperty);
-        set => SetValue(DecreaseLevelCommandProperty, value);
-    }
-    
-    public static readonly StyledProperty<ICommand> IncreaseLevelCommandProperty =
-        AvaloniaProperty.Register<CustomHeader, ICommand>(nameof(IncreaseLevelCommand));
-
-    public ICommand IncreaseLevelCommand
-    {
-        get => GetValue(IncreaseLevelCommandProperty);
-        set => SetValue(IncreaseLevelCommandProperty, value);
-    }
-    
-    public static readonly StyledProperty<ICommand> CloseButtonCommandProperty =
-        AvaloniaProperty.Register<CustomHeader, ICommand>(nameof(CloseButtonCommand));
-    
-    public ICommand CloseButtonCommand
-    {
-        get => GetValue(CloseButtonCommandProperty);
-        set => SetValue(CloseButtonCommandProperty, value);
-    }
-    
-    public static readonly StyledProperty<string> MonsterNameProperty =
-        AvaloniaProperty.Register<CustomHeader, string>(nameof(MonsterName));
-    
-    public string MonsterName
-    {
-        get => GetValue(MonsterNameProperty);
-        set => SetValue(MonsterNameProperty, value);
-    }
-    
-    public static readonly StyledProperty<int> MonsterLevelProperty =
-        AvaloniaProperty.Register<CustomHeader, int>(nameof(MonsterLevel));
-    
-    public int MonsterLevel
-    {
-        get => GetValue(MonsterLevelProperty);
-        set => SetValue(MonsterLevelProperty, value);
-    }
-    
-    public static readonly StyledProperty<bool> IsColorSelectorVisibleProperty =
-        AvaloniaProperty.Register<CustomHeader, bool>(nameof(IsColorSelectorVisible), true);
-
-    public bool IsColorSelectorVisible
-    {
-        get => GetValue(IsColorSelectorVisibleProperty);
-        set => SetValue(IsColorSelectorVisibleProperty, value);
-    }
-
-    private static List<IBrush> GetBrushes()
-    {
-        return new List<IBrush>
+        if (_brandMark is null)
         {
-            new SolidColorBrush(0xFFA0A0A0), // grey
-            new SolidColorBrush(0xFFFFFFFF), // white
-            new SolidColorBrush(0xFFFF7F7E), // red
-            new SolidColorBrush(0xFF81C8FE), // blue
-            new SolidColorBrush(0xFFFFE87E), // yellow
-            new SolidColorBrush(0xFFFFB180), // orange
-            new SolidColorBrush(0xFFFF7FEC), // pink
-            new SolidColorBrush(0xFFA27FFF), // purple
-            new SolidColorBrush(0xFF7FFF8E) // green
+            using var asset = AssetLoader.Open(new Uri("avares://Monstromatic/Assets/monstromatic.png"));
+            _brandMark = Bitmap.DecodeToWidth(asset, 128, BitmapInterpolationMode.HighQuality);
+        }
+        BrandMark.Source = _brandMark;
+        _minimize.Click += (_, _) =>
+        {
+            if (OwnerWindow is { } window)
+                window.WindowState = WindowState.Minimized;
         };
+        _maximize.Click += (_, _) => ToggleMaximize();
+        _close.Click += (_, _) => OwnerWindow?.Close();
     }
 
-    private void ExpandButton_Click(object sender, RoutedEventArgs e)
+    public string? Heading
     {
-        IsExpanded = !IsExpanded;
-        ExpandedStateSender!.Invoke(IsExpanded);
+        get => GetValue(HeadingProperty);
+        set => SetValue(HeadingProperty, value);
     }
 
-    private void CloseButton_Click(object sender, RoutedEventArgs e)
+    public string? Caption
     {
-        CloseButtonCommand?.Execute(null);
-        CloseSender?.Invoke();
+        get => GetValue(CaptionProperty);
+        set => SetValue(CaptionProperty, value);
     }
-    
-    private void ColorSelectorOnSelectionChanged(object sender, SelectionChangedEventArgs e)
+
+    public Control? Tools
     {
-        var colorSelector = this.GetControl<ComboBox>("ColorSelector");
-        var header = this.GetControl<Grid>("Header");
-        
-        CurrentBrush = (IBrush)colorSelector.SelectedItem;
-        
-        header.Background = CurrentBrush;
-        ChangeColorSender?.Invoke(CurrentBrush);
+        get => GetValue(ToolsProperty);
+        set => SetValue(ToolsProperty, value);
     }
-    
-    private void FillColorSelector(IEnumerable<IBrush> colors)
+
+    public ItemCollection MenuItems => ((MenuFlyout)WindowMenuButton.Flyout!).Items;
+
+    private Window? OwnerWindow => TopLevel.GetTopLevel(this) as Window;
+
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
     {
-        var colorSelector = this.GetControl<ComboBox>("ColorSelector");
-        colorSelector.ItemsSource = colors;
-        colorSelector.SelectedIndex = 0;
+        base.OnAttachedToVisualTree(e);
+        OwnerWindow?.AddHandler(KeyDownEvent, WindowKeyDown, RoutingStrategies.Tunnel);
+        if (!MenuItems.Contains(_close))
+        {
+            if (MenuItems.Count > 0)
+                MenuItems.Add(new Separator());
+
+            MenuItems.Add(_minimize);
+            MenuItems.Add(_maximize);
+            MenuItems.Add(_close);
+        }
+    }
+
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        if (e.Root is Window window)
+            window.RemoveHandler(KeyDownEvent, WindowKeyDown);
+
+        base.OnDetachedFromVisualTree(e);
+    }
+
+    private void MenuOpening(object? sender, EventArgs e)
+    {
+        if (OwnerWindow is not { } window)
+            return;
+
+        _maximize.Header = window.WindowState == WindowState.Maximized ? "Восстановить размер" : "Развернуть";
+        _maximize.IsEnabled = window.CanMaximize;
+        _minimize.IsEnabled = window.CanMinimize;
+    }
+
+    private void WindowKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Space && e.KeyModifiers == KeyModifiers.Alt)
+        {
+            WindowMenuButton.Focus();
+            WindowMenuButton.Flyout?.ShowAt(WindowMenuButton);
+            e.Handled = true;
+        }
+    }
+
+    private void TitlePressed(object? sender, PointerPressedEventArgs e)
+    {
+        if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed || OwnerWindow is not { } window)
+            return;
+
+        if (e.ClickCount == 2)
+            ToggleMaximize();
+        else
+            window.BeginMoveDrag(e);
+
+        e.Handled = true;
+    }
+
+    private void ToggleMaximize()
+    {
+        if (OwnerWindow is { CanMaximize: true } window)
+            window.WindowState = window.WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
     }
 }
