@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using System.Reactive;
 using System.Reactive.Linq;
@@ -14,18 +14,27 @@ public partial class FeatureViewModel : ViewModelBase
 {
     public readonly MonsterFeature Feature;
     private readonly IFeatureController _featureController;
+    private readonly IReadOnlyCollection<SkillDefinition> _skillDefinitions;
 
     public string Key => Feature.Key;
 
-    public string DisplayName => Feature.DisplayName;
+    public string DisplayName => FeatureDisplayNameFormatter.Format(Feature, _skillDefinitions);
+
+    public bool HasComment => !string.IsNullOrWhiteSpace(Feature.Description);
+
+    public string Comment => Feature.Description;
     
     [ObservableAsProperty]
     private bool _isFeatureSelected;
 
-    public FeatureViewModel(MonsterFeature feature, IFeatureController featureController)
+    public FeatureViewModel(
+        MonsterFeature feature,
+        IFeatureController featureController,
+        IEnumerable<SkillDefinition>? skillDefinitions = null)
     {
         Feature = feature;
         _featureController = featureController;
+        _skillDefinitions = (skillDefinitions ?? []).ToArray();
 
         var canAddFeature = _featureController.SelectedFeatures
             .Connect()
@@ -35,9 +44,11 @@ public partial class FeatureViewModel : ViewModelBase
 
         AddFeatureCommand = ReactiveCommand.Create<bool>(AddFeature, canAddFeature);
 
-        _featureController.SelectedFeatures
+        // Результат подписки нужно сохранить, иначе свойство остаётся пустым и
+        // галочка на кнопке живёт сама по себе, не отражая выбор в программе.
+        _isFeatureSelectedHelper = _featureController.SelectedFeatures
             .Connect()
-            .QueryWhenChanged(x => x.Contains(Feature))
+            .QueryWhenChanged(selected => selected.Contains(Feature))
             .ToProperty(this, x => x.IsFeatureSelected);
     }
 
