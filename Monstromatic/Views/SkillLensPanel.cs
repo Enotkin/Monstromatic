@@ -17,6 +17,7 @@ namespace Monstromatic.Views;
 // Layout slots stay fixed. The lenses themselves grow and make room for each other.
 public sealed class SkillLensPanel : UniformGrid
 {
+    private const double MinimumSlotWidth = 60;
     private const double ExpandedScale = 1.85;
     private const double NeighborScale = 0.80;
     private const double InfluenceRadius = 1.6;
@@ -46,6 +47,15 @@ public sealed class SkillLensPanel : UniformGrid
             if (!IsOverFocusLens(e.GetPosition(this)))
                 MoveTo(null, null);
         };
+    }
+
+    protected override Size MeasureOverride(Size availableSize)
+    {
+        var count = Math.Max(1, Children.Count);
+        Columns = double.IsFinite(availableSize.Width)
+            ? Math.Clamp((int)(availableSize.Width / MinimumSlotWidth), 1, count)
+            : count;
+        return base.MeasureOverride(availableSize);
     }
 
     internal void Register(SkillCounterView skill)
@@ -171,39 +181,41 @@ public sealed class SkillLensPanel : UniformGrid
 
     private void UpdateLenses()
     {
-        var entries = _skills
-            .Select(skill => (Skill: skill, Slot: GetSlot(skill)))
-            .Where(entry => entry.Slot is { Width: > 0 })
-            .OrderBy(entry => entry.Slot!.Value.Left)
-            .ToArray();
         var focus = _state.ActiveSkill ?? _state.HoveredSkill;
+        var focusSlot = focus is null ? null : GetSlot(focus);
         if (_monsterContainer != null)
             _monsterContainer.ZIndex = focus == null ? _restingZIndex : Math.Max(1, _restingZIndex + 1);
-        if (focus == null)
-        {
-            foreach (var skill in _skills)
-            {
-                skill.SetLens(1, 0, 0, false);
-                SetContainerZIndex(skill, 0);
-            }
-            return;
-        }
 
-        var focusX = _waveFocusX ?? GetSlot(focus)?.Center.X;
-        if (focusX == null || entries.Length == 0)
+        var row = new List<(SkillCounterView Skill, Rect Slot)>();
+        foreach (var skill in _skills)
+        {
+            // Leave the other rows in their original slots while the focused row expands.
+            if (focusSlot is { } origin && GetSlot(skill) is { Width: > 0 } slot &&
+                origin.Center.Y >= slot.Top && origin.Center.Y < slot.Bottom)
+            {
+                row.Add((skill, slot));
+                continue;
+            }
+
+            skill.SetLens(1, 0, 0, false);
+            SetContainerZIndex(skill, 0);
+        }
+        if (focusSlot is null || row.Count == 0)
             return;
+        row.Sort((first, second) => first.Slot.Left.CompareTo(second.Slot.Left));
+        var focusX = _waveFocusX ?? focusSlot.Value.Center.X;
 
         var visibleArea = GetVisibleArea();
         if (visibleArea.Height <= 4)
             return;
 
-        var scales = new double[entries.Length];
+        var scales = new double[row.Count];
         double totalWidth = 0;
-        for (var index = 0; index < entries.Length; index++)
+        for (var index = 0; index < row.Count; index++)
         {
-            var entry = entries[index];
-            var slot = entry.Slot!.Value;
-            var distance = Math.Abs(focusX.Value - slot.Center.X) / slot.Width;
+            var entry = row[index];
+            var slot = entry.Slot;
+            var distance = Math.Abs(focusX - slot.Center.X) / slot.Width;
             var wave = distance < InfluenceRadius
                 ? Math.Pow(0.5 * (1 + Math.Cos(Math.PI * distance / InfluenceRadius)), 2)
                 : 0;
@@ -222,22 +234,24 @@ public sealed class SkillLensPanel : UniformGrid
 
         // Pack visible lenses inside the row: edge skills remain readable and
         // their buttons are reachable even in the 450px encounter window.
-        var minimumGaps = 4 * (entries.Length - 1);
-        var fit = Math.Min(1, Math.Max(1, Bounds.Width - minimumGaps) / totalWidth);
-        var gap = entries.Length > 1 ? (Bounds.Width - totalWidth * fit) / (entries.Length - 1) : 0;
-        var left = entries.Length == 1 ? (Bounds.Width - totalWidth * fit) / 2 : 0;
-        for (var index = 0; index < entries.Length; index++)
+        var minimumGaps = 4 * (row.Count - 1);
+        var occupiedWidth = row[^1].Slot.Right - row[0].Slot.Left;
+        var rowWidth = Math.Min(Bounds.Width, Math.Max(occupiedWidth, totalWidth + minimumGaps));
+        var fit = Math.Min(1, Math.Max(1, rowWidth - minimumGaps) / totalWidth);
+        var gap = row.Count > 1 ? (rowWidth - totalWidth * fit) / (row.Count - 1) : 0;
+        var left = row.Count == 1 ? (rowWidth - totalWidth * fit) / 2 : 0;
+        for (var index = 0; index < row.Count; index++)
         {
-            var entry = entries[index];
+            var entry = row[index];
             var scale = scales[index] * fit;
             var width = (entry.Skill.LensWidth + 4) * scale;
-            var offset = left + width / 2 - entry.Slot!.Value.Center.X;
+            var offset = left + width / 2 - entry.Slot.Center.X;
             // Height grows below the fixed title/value anchor, so revealing
             // actions never lifts the text just to make room for the new strip.
             var height = SkillCounterView.GetLensHeight(entry.Skill == focus);
             var topExtent = entry.Skill.TopExtent * scale;
             var bottomExtent = (height + 4 - entry.Skill.TopExtent) * scale;
-            var anchorY = entry.Slot.Value.Top + entry.Skill.LensAnchorY;
+            var anchorY = entry.Slot.Top + entry.Skill.LensAnchorY;
             var offsetY = Math.Clamp(anchorY, visibleArea.Top + topExtent, visibleArea.Bottom - bottomExtent) - anchorY;
             entry.Skill.SetLens(scale, offset, offsetY, entry.Skill == _state.ActiveSkill);
             SetContainerZIndex(entry.Skill, entry.Skill == focus ? 1 : 0);

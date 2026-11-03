@@ -21,9 +21,9 @@ public class SkillsEditorViewModel : ViewModelBase
     private readonly IReadOnlyDictionary<string, IReadOnlyCollection<string>> _featureUsage;
     private readonly IReadOnlyCollection<string> _originalTags;
 
-    private IReadOnlyCollection<SkillCounterViewModel> _previewSkills = [];
-    private string _previewName = "Монстр";
-    private decimal _previewLevel;
+    private readonly int _startingPreviewLevel;
+    private readonly Dictionary<SkillDraftViewModel, Skill> _previewSkills = [];
+    private PreviewCard? _previewCard;
     private string _previewMessage = string.Empty;
 
     public SkillsEditorViewModel(
@@ -47,9 +47,10 @@ public class SkillsEditorViewModel : ViewModelBase
         Skills = new ObservableCollection<SkillDraftViewModel>(
             existingSkills.Select(CreateDraft));
 
-        _previewLevel = qualities.Count > 0
-            ? qualities.Values.Min()
-            : FallbackPreviewLevel;
+        _startingPreviewLevel = qualities.Values
+            .Where(level => level is >= 2 and <= 200 && level % 2 == 0)
+            .DefaultIfEmpty(FallbackPreviewLevel)
+            .Min();
 
         AddSkillCommand = ReactiveCommand.Create(AddSkill);
         Refresh();
@@ -66,33 +67,8 @@ public class SkillsEditorViewModel : ViewModelBase
 
     public string ConfirmButtonTooltip => IsWizardStep ? "Далее" : "Сохранить";
 
-    public string PreviewName
-    {
-        get => _previewName;
-        set
-        {
-            this.RaiseAndSetIfChanged(ref _previewName, value ?? string.Empty);
-            RebuildPreview();
-        }
-    }
+    public MonsterViewModel? PreviewMonster => _previewCard;
 
-    public decimal PreviewLevel
-    {
-        get => _previewLevel;
-        set
-        {
-            this.RaiseAndSetIfChanged(ref _previewLevel, value);
-            RebuildPreview();
-        }
-    }
-
-    public IReadOnlyCollection<SkillCounterViewModel> PreviewSkills
-    {
-        get => _previewSkills;
-        private set => this.RaiseAndSetIfChanged(ref _previewSkills, value);
-    }
-
-    /// <summary>Почему монстр-пример сейчас не собирается.</summary>
     public string PreviewMessage
     {
         get => _previewMessage;
@@ -201,13 +177,14 @@ public class SkillsEditorViewModel : ViewModelBase
     private void RemoveSkill(SkillDraftViewModel skill)
     {
         Skills.Remove(skill);
+        _previewSkills.Remove(skill);
         Refresh();
     }
 
     private void Refresh()
     {
         RefreshValidation();
-        RebuildPreview();
+        RebuildPreview(_previewCard?.Level ?? _startingPreviewLevel);
     }
 
     private void RefreshValidation()
@@ -246,41 +223,58 @@ public class SkillsEditorViewModel : ViewModelBase
 
         return brokenQuality is null
             ? string.Empty
-            : $"При качестве «{brokenQuality}» этот модификатор даёт дробное значение";
+            : $"Для типа «{brokenQuality}» этот модификатор даёт дробное значение";
     }
 
-    private void RebuildPreview()
+    private void RebuildPreview(int level)
     {
-        if (!CanSave)
+        var validSkills = Skills.Where(draft => draft.IsValid).ToArray();
+        var visibleSkills = validSkills.Where(draft =>
+            Skill.IsModifierValidForLevel(level, decimal.ToDouble(draft.BaseModifier))).ToArray();
+        var definitions = visibleSkills.Select(draft => draft.CreateDefinition());
+        var monster = new Monster(level, _previewCard?.Name ?? "Монстр", new FeaturesBundle([], definitions));
+
+        // Ручная поправка привязана к строке редактора. Она переживает смену
+        // тега или уровня, даже если строка временно скрылась из примера.
+        foreach (var (draft, skill) in visibleSkills.Zip(monster.Skills))
         {
-            PreviewSkills = [];
-            PreviewMessage = "Монстр появится, когда все скиллы будут заполнены верно";
-            return;
+            if (_previewSkills.TryGetValue(draft, out var previous))
+                skill.SetManualDelta(previous.ManualDelta);
+
+            _previewSkills[draft] = skill;
         }
 
-        var level = decimal.ToInt32(decimal.Truncate(PreviewLevel));
-        if (PreviewLevel != decimal.Truncate(PreviewLevel) || level <= 0 || level % 2 != 0)
-        {
-            PreviewSkills = [];
-            PreviewMessage = "Уровень монстра-примера должен быть чётным и больше нуля";
-            return;
-        }
+        _previewCard = new PreviewCard(monster, RebuildPreview, ResetPreview);
+        this.RaisePropertyChanged(nameof(PreviewMonster));
 
-        try
-        {
-            var definitions = Skills.Select(skill => skill.CreateDefinition()).ToArray();
-            var bundle = new FeaturesBundle([], definitions);
-            var monster = new Monster(level, PreviewName, bundle);
-
-            PreviewSkills = monster.Skills
-                .Select(skill => new SkillCounterViewModel(skill))
-                .ToArray();
+        if (visibleSkills.Length < validSkills.Length)
+            PreviewMessage = $"На уровне {level} скрыты скиллы, у которых получается дробное значение.";
+        else if (Skills.Count == 0)
+            PreviewMessage = "Добавьте скилл, чтобы увидеть его на карточке.";
+        else if (visibleSkills.Length < Skills.Count)
+            PreviewMessage = "Скиллы с ошибками появятся на карточке после исправления.";
+        else
             PreviewMessage = string.Empty;
-        }
-        catch (Exception exception)
+    }
+
+    private void ResetPreview()
+    {
+        _previewSkills.Clear();
+        RebuildPreview(_startingPreviewLevel);
+    }
+
+    private sealed class PreviewCard(Monster monster, Action<int> changeLevel, Action reset)
+        : MonsterViewModel(monster)
+    {
+        protected override void SetLevel(int level)
         {
-            PreviewSkills = [];
-            PreviewMessage = exception.Message;
+            if (level is < 2 or > 200)
+                throw new System.ComponentModel.DataAnnotations.ValidationException("Укажите чётный уровень от 2 до 200.");
+
+            if (level != Level)
+                changeLevel(level);
         }
+
+        protected override void ResetModifications() => reset();
     }
 }

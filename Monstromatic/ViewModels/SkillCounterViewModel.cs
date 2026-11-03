@@ -3,15 +3,14 @@ using System.Linq;
 using System.Reactive;
 using Monstromatic.Models;
 using ReactiveUI;
-using ReactiveUI.SourceGenerators;
 
 namespace Monstromatic.ViewModels;
 
-public partial class SkillCounterViewModel : ViewModelBase
+public class SkillCounterViewModel : ViewModelBase
 {
     private readonly Skill _skill;
 
-    [Reactive] private int _modificator;
+    public int Modificator => _skill.ManualDelta;
 
     public SkillCounterViewModel(Skill skill)
     {
@@ -46,21 +45,24 @@ public partial class SkillCounterViewModel : ViewModelBase
     private void IncreaseValue()
     {
         _skill.Increment();
-        Modificator++;
-        this.RaisePropertyChanged(nameof(SkillValue));
+        RefreshValue();
     }
 
     private void DecreaseValue()
     {
         _skill.Decrement();
-        Modificator--;
-        this.RaisePropertyChanged(nameof(SkillValue));
+        RefreshValue();
     }
 
     private void ResetValue()
     {
         _skill.Reset();
-        Modificator = 0;
+        RefreshValue();
+    }
+
+    internal void RefreshValue()
+    {
+        this.RaisePropertyChanged(nameof(Modificator));
         this.RaisePropertyChanged(nameof(SkillValue));
     }
 }

@@ -41,8 +41,6 @@ public partial class MonsterViewModel : ViewModelBase
 
     public string Name => _monster.Name;
 
-    public bool IsBoosted => _monster.IsBoosted;
-
     public string EditableName
     {
         get => _editableName;
@@ -85,29 +83,25 @@ public partial class MonsterViewModel : ViewModelBase
             var level = decimal.ToInt32(value.Value);
             MonsterLevelRules.ValidateEvenLevel(level);
 
-            _monster.PersonalLevel = level - _monster.EncounterLevel;
-            this.RaiseAndSetIfChanged(ref _levell, value);
-            this.RaisePropertyChanged(nameof(Level));
-            UpdateSkills();
+            SetLevel(level);
         }
+    }
+
+    protected virtual void SetLevel(int level)
+    {
+        _monster.PersonalLevel = level - _monster.EncounterLevel;
+        this.RaiseAndSetIfChanged(ref _levell, (decimal?)level, nameof(Levell));
+        this.RaisePropertyChanged(nameof(Level));
+        UpdateSkills();
     }
 
     public int Level => _monster.Level;
 
     [ReactiveCommand]
-    private void ResetModifications()
+    protected virtual void ResetModifications()
     {
         _monster.ResetModifications();
         UpdateLevelAndSkills();
-        this.RaisePropertyChanged(nameof(IsBoosted));
-    }
-
-    [ReactiveCommand]
-    private void BoostSkills()
-    {
-        _monster.BoostSkills();
-        UpdateSkills();
-        this.RaisePropertyChanged(nameof(IsBoosted));
     }
 
     [ReactiveCommand]
@@ -138,7 +132,7 @@ public partial class MonsterViewModel : ViewModelBase
     }
 
     private void UpdateSkills() =>
-        SkillsVm.ForEach(skillVm => skillVm.RaisePropertyChanged(nameof(skillVm.SkillValue)));
+        SkillsVm.ForEach(skillVm => skillVm.RefreshValue());
 
     private void RemoveMonster() => RemovingMonsterEventInv?.Invoke(_monster.Id);
 }
