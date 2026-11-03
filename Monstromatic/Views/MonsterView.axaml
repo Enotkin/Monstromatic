@@ -80,6 +80,7 @@
                             </Grid>
                         </Border>
                         <NumericUpDown Grid.Column="2" Classes="monster-level" Value="{Binding Levell, Mode=TwoWay}"
+                                       IsEnabled="{Binding !#DeathButton.IsChecked}"
                                        Width="79" Height="29" Padding="4,0" Increment="2" FormatString="0"
                                        ToolTip.Tip="Личный уровень монстра" AutomationProperties.Name="Личный уровень монстра">
                             <NumericUpDown.InnerLeftContent>
@@ -90,6 +91,7 @@
                         <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
                             <ToggleButton Name="DeathButton" Classes="card-action fallen" FontSize="16" Content="☠" />
                             <Button Classes="card-action" Command="{Binding ResetModificationsCommand}"
+                                    IsEnabled="{Binding !#DeathButton.IsChecked}"
                                     ToolTip.Tip="Сбросить изменения" AutomationProperties.Name="Сбросить изменения">
                                 <Path Data="M 2 5 A 5.5 5.5 0 1 1 1.5 10 M 2 1 L 2 5 L 6 5"
                                       Stroke="{StaticResource MutedBrush}" StrokeThickness="1.6" />
@@ -102,7 +104,8 @@
                     </Grid>
                 </Border>
 
-                <ItemsControl Name="ExpanderGrid" ItemsSource="{Binding SkillsVm}" ClipToBounds="False" ZIndex="1">
+                <ItemsControl Name="ExpanderGrid" ItemsSource="{Binding SkillsVm}" ClipToBounds="False" ZIndex="1"
+                              IsEnabled="{Binding !#DeathButton.IsChecked}">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
                             <views:SkillLensPanel />

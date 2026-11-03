@@ -83,6 +83,9 @@ public sealed class SkillLensPanel : UniformGrid
 
     internal void ActivateFromKeyboard(SkillCounterView skill)
     {
+        if (!IsEffectivelyEnabled)
+            return;
+
         ResetOtherRows();
         _dwellTimer.Stop();
         _waveFocusX = null;
@@ -94,6 +97,9 @@ public sealed class SkillLensPanel : UniformGrid
 
     private void OnPointerMovedInRow(object? sender, PointerEventArgs e)
     {
+        if (!IsEffectivelyEnabled)
+            return;
+
         var position = e.GetPosition(this);
         if (!IsInsideInteractionArea(position))
         {
@@ -352,7 +358,8 @@ public sealed class SkillLensPanel : UniformGrid
             else
                 UpdateLenses();
         }
-        else if (change.Property == IsVisibleProperty && !IsVisible)
+        else if ((change.Property == IsVisibleProperty && !IsVisible) ||
+                 (change.Property == IsEffectivelyEnabledProperty && !IsEffectivelyEnabled))
         {
             ResetSelection();
         }
