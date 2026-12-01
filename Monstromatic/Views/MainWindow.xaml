@@ -4,7 +4,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:views="clr-namespace:Monstromatic.Views"
         mc:Ignorable="d" d:DesignWidth="1040" d:DesignHeight="690"
-        Width="1040" Height="690" MinWidth="650" MinHeight="350"
+        Width="860" Height="560" MinWidth="600" MinHeight="320"
         x:Class="Monstromatic.Views.MainWindow" Title="Monstromatic"
         CanMaximize="False" SystemDecorations="BorderOnly" ExtendClientAreaToDecorationsHint="True"
         ExtendClientAreaChromeHints="NoChrome" ExtendClientAreaTitleBarHeightHint="0"
@@ -14,7 +14,7 @@
         <views:CustomHeader Heading="Monstromatic" Caption="МАСТЕРСКАЯ МОНСТРОВ" Background="{DynamicResource PanelBrush}" Foreground="{DynamicResource AccentBrush}">
             <views:CustomHeader.Tools>
                 <StackPanel Orientation="Horizontal" Spacing="7">
-                    <Button Height="34" Padding="12,0" Background="Transparent" BorderThickness="0"
+                    <Button Height="26" Padding="7,0" Background="Transparent" BorderThickness="0"
                             Content="Настройки" AutomationProperties.Name="Настройки">
                         <Button.Flyout>
                             <MenuFlyout Placement="BottomEdgeAlignedRight">
@@ -26,10 +26,10 @@
                             </MenuFlyout>
                         </Button.Flyout>
                     </Button>
-                    <Button Height="34" Padding="12,0" CornerRadius="7" Background="{DynamicResource RaisedBrush}"
+                    <Button Height="26" Padding="7,0" CornerRadius="7" Background="{DynamicResource RaisedBrush}"
                             BorderBrush="{DynamicResource LineBrush}" AutomationProperties.Name="{Binding ProfileMenuHeader}">
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <TextBlock Text="{Binding ProfileMenuHeader}" MaxWidth="200" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock Text="{Binding ProfileMenuHeader}" MaxWidth="150" TextTrimming="CharacterEllipsis"/>
                             <Path Width="9" Height="5" VerticalAlignment="Center" Stretch="Uniform"
                                   Stroke="{DynamicResource MutedBrush}" StrokeThickness="1.5" Data="M0,0 L4,4 L8,0"/>
                         </StackPanel>

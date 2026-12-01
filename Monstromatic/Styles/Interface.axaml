@@ -4,7 +4,7 @@
         <Setter Property="Icon" Value="/Assets/monstromatic.ico" />
         <Setter Property="Background" Value="{DynamicResource CanvasBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
-        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontSize" Value="12" />
     </Style>
 
     <Style Selector="Button, ToggleButton">
@@ -12,8 +12,8 @@
         <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="6" />
-        <Setter Property="Padding" Value="12,6" />
+        <Setter Property="CornerRadius" Value="4" />
+        <Setter Property="Padding" Value="7,3" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
     </Style>
@@ -38,10 +38,16 @@
         <Setter Property="Background" Value="{DynamicResource PanelBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
-        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="CornerRadius" Value="4" />
     </Style>
     <Style Selector="TextBox:focus, ComboBox:focus, NumericUpDown:focus-within">
         <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+    </Style>
+    <Style Selector="TextBox">
+        <Setter Property="Padding" Value="5,3" />
+    </Style>
+    <Style Selector="NumericUpDown">
+        <Setter Property="Padding" Value="0" />
     </Style>
     <Style Selector="TextBlock.overline">
         <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
@@ -91,7 +97,7 @@
     </Style>
     <Style Selector="MenuItem">
         <Setter Property="FontSize" Value="13" />
-        <Setter Property="MinHeight" Value="30" />
+        <Setter Property="MinHeight" Value="26" />
         <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
     </Style>
     <Style Selector="MenuItem /template/ ContentControl#PART_IconPresenter">

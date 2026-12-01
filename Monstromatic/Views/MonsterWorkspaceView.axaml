@@ -4,43 +4,7 @@
              xmlns:vm="clr-namespace:Monstromatic.ViewModels"
              x:Class="Monstromatic.Views.MonsterWorkspaceView"
              x:DataType="vm:MainWindowViewModel">
-    <UserControl.Resources>
-        <DataTemplate x:Key="SectionHeading">
-            <Border CornerRadius="9" Padding="16,0" ClipToBounds="True">
-                <Border.Background>
-                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,30%">
-                        <GradientStop Offset="0" Color="#241D2C"/>
-                        <GradientStop Offset="0.66" Color="#1D1924"/>
-                        <GradientStop Offset="1" Color="#2B2136"/>
-                    </LinearGradientBrush>
-                </Border.Background>
-                <Grid Classes="chapter" ColumnDefinitions="*,100">
-                    <TextBlock Classes="heading" Text="{Binding}" VerticalAlignment="Center"/>
-                    <!-- A twenty-sided die etched into the edge of each chapter. -->
-                    <Canvas Grid.Column="1" Width="100" Height="56" IsHitTestVisible="False">
-                        <Path Stroke="#584766" StrokeThickness="1"
-                              Data="M 0 40 L 44 16 L 100 46 M 12 56 L 56 32 L 100 56 M 35 0 L 100 35 M 0 8 L 89 56"/>
-                        <Path Fill="#372C44" Stroke="#9A80B2" StrokeThickness="1.2"
-                              Data="M 56 5 L 77 17 L 77 40 L 56 52 L 35 40 L 35 17 Z"/>
-                        <Path Stroke="#A88BBE" StrokeThickness="1.2"
-                              Data="M 56 5 L 44 22 L 68 22 Z M 35 17 L 44 22 L 35 40 M 77 17 L 68 22 L 77 40 M 44 22 L 56 44 L 68 22 M 35 40 L 56 44 L 77 40 M 56 44 L 56 52"/>
-                    </Canvas>
-                </Grid>
-            </Border>
-        </DataTemplate>
-    </UserControl.Resources>
-    <UserControl.Styles>
-        <Style Selector="Grid.chapter">
-            <Setter Property="Height" Value="56"/>
-        </Style>
-        <Style Selector=".compact Grid.chapter">
-            <Setter Property="Height" Value="40"/>
-        </Style>
-        <Style Selector="TextBlock.heading">
-            <Setter Property="FontSize" Value="28"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Foreground" Value="{DynamicResource InkBrush}"/>
-        </Style>
+<UserControl.Styles>
         <Style Selector="ListBox.choices">
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="BorderThickness" Value="0"/>
@@ -48,7 +12,7 @@
         </Style>
         <Style Selector="ListBox.choices ListBoxItem">
             <Setter Property="Foreground" Value="{DynamicResource MutedBrush}"/>
-            <Setter Property="Padding" Value="11,5"/>
+            <Setter Property="Padding" Value="7,3"/>
             <Setter Property="HorizontalContentAlignment" Value="Center"/>
             <Setter Property="Template">
                 <ControlTemplate>
@@ -81,7 +45,7 @@
         </Style>
         <Style Selector="ListBox.types ListBoxItem">
             <Setter Property="HorizontalContentAlignment" Value="Left"/>
-            <Setter Property="Margin" Value="0,0,0,4"/>
+            <Setter Property="Margin" Value="0,0,0,2"/>
             <Setter Property="AutomationProperties.Name" Value="{Binding}"/>
         </Style>
         <Style Selector=".compact ListBox.types ListBoxItem">
@@ -103,7 +67,7 @@
             <Setter Property="ToolTip.Tip" Value="{Binding Title}"/>
         </Style>
         <Style Selector="TextBlock.type-label">
-            <Setter Property="Margin" Value="2,13,0,7"/>
+            <Setter Property="Margin" Value="2,7,0,4"/>
         </Style>
         <Style Selector=".compact TextBlock.type-label">
             <Setter Property="Margin" Value="2,6,0,4"/>
@@ -112,7 +76,7 @@
             <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
             <Setter Property="Template">
                 <ControlTemplate>
-                    <Border Name="EntrySurface" Padding="14,10" Margin="0,0,0,7"
+                    <Border Name="EntrySurface" Padding="8,5" Margin="0,0,0,3"
                             Background="{DynamicResource PanelBrush}" CornerRadius="8"
                             BorderBrush="{DynamicResource LineBrush}" BorderThickness="1">
                         <ContentPresenter Content="{TemplateBinding Content}"
@@ -131,12 +95,8 @@
     </UserControl.Styles>
 
     <Grid RowDefinitions="Auto,*" Background="{DynamicResource CanvasBrush}">
-        <Grid Margin="14,8,14,0" ColumnDefinitions="*,Auto" ColumnSpacing="12">
-            <ContentControl Content="Создание монстра" ContentTemplate="{StaticResource SectionHeading}"
-                            HorizontalContentAlignment="Stretch" IsVisible="{Binding #ConstructorMode.IsSelected}"/>
-            <ContentControl Content="Бестиарий" ContentTemplate="{StaticResource SectionHeading}"
-                            HorizontalContentAlignment="Stretch" IsVisible="{Binding #BestiaryMode.IsSelected}"/>
-            <ListBox x:Name="ModePicker" Grid.Column="1" Classes="choices" VerticalAlignment="Center"
+        <Grid Margin="6,3,6,0" ColumnDefinitions="Auto,*">
+            <ListBox x:Name="ModePicker" Classes="choices" VerticalAlignment="Center"
                      SelectedIndex="0" SelectionMode="Single,AlwaysSelected" AutomationProperties.Name="Режим работы"
                      ScrollViewer.VerticalScrollBarVisibility="Disabled" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                 <ListBox.ItemsPanel>
@@ -147,11 +107,11 @@
             </ListBox>
         </Grid>
 
-        <Grid Grid.Row="1" ColumnDefinitions="180,*" IsVisible="{Binding #ConstructorMode.IsSelected}">
-            <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,1,0" Padding="14,13,10,12">
+        <Grid Grid.Row="1" ColumnDefinitions="142,*" IsVisible="{Binding #ConstructorMode.IsSelected}">
+            <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,1,0" Padding="6,5,6,6">
                 <Grid RowDefinitions="Auto,Auto,*,Auto">
                     <TextBox Text="{Binding Name, Mode=TwoWay}" Watermark="Имя монстра"
-                             AutomationProperties.Name="Имя монстра" MinHeight="36" Padding="9,0"
+                             AutomationProperties.Name="Имя монстра" MinHeight="26" Padding="9,0"
                              VerticalContentAlignment="Center"/>
                     <TextBlock Grid.Row="1" Classes="overline type-label" Text="ТИП МОНСТРА"/>
                     <ListBox x:Name="QualityPicker" Grid.Row="2" Classes="choices types" ItemsSource="{Binding Qualities}"
@@ -162,14 +122,14 @@
                         </ListBox.ItemTemplate>
                     </ListBox>
                     <Button Grid.Row="3" Classes="primary" HorizontalAlignment="Stretch" Margin="0,7,0,0"
-                            MinHeight="34" Content="Создать монстра" Command="{Binding GenerateEncounterCommand}"/>
+                            MinHeight="26" Content="Создать монстра" Command="{Binding GenerateEncounterCommand}"/>
                 </Grid>
             </Border>
-            <Grid Grid.Column="1" Margin="14,12,12,8" RowDefinitions="Auto,Auto,*">
+            <Grid Grid.Column="1" Margin="6,4,6,4" RowDefinitions="Auto,Auto,*">
                 <ListBox x:Name="CategoryPicker" Classes="choices categories" ItemsSource="{Binding FeatureCategories}"
                          SelectedItem="{Binding SelectedCategory, Mode=TwoWay}" AutomationProperties.Name="Категории особенностей"
                          ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Disabled"
-                         ScrollViewer.AllowAutoHide="False" Margin="0,0,0,8">
+                         ScrollViewer.AllowAutoHide="False" Margin="0,0,0,3">
                     <ListBox.ItemsPanel>
                         <ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate>
                     </ListBox.ItemsPanel>
@@ -178,12 +138,12 @@
                     </ListBox.ItemTemplate>
                 </ListBox>
                 <Border Grid.Row="1" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1,0,0"
-                        Padding="0,9,0,8">
+                        Padding="0,3,0,3">
                     <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
                         <DockPanel VerticalAlignment="Center" LastChildFill="False">
-                            <TextBlock Text="{Binding SelectedCategory.Heading}" FontSize="18"
+                            <TextBlock Text="{Binding SelectedCategory.Heading}" FontSize="13"
                                        FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
-                            <Border Background="{DynamicResource RaisedBrush}" CornerRadius="8" Padding="7,2" Margin="8,0,0,0"
+                            <Border Background="{DynamicResource RaisedBrush}" CornerRadius="8" Padding="4,0" Margin="5,0,0,0"
                                     VerticalAlignment="Center">
                                 <TextBlock Text="{Binding SelectedCategory.FeatureCount}" FontSize="12"
                                            Foreground="{DynamicResource AccentBrush}"/>
@@ -193,7 +153,7 @@
                                     IsVisible="{Binding SelectedCategory.IsAll}">
                             <Button Content="+ Добавить" Command="{Binding CreateFeatureCommand}"
                                     ToolTip.Tip="Создать особенность"/>
-                            <Button MinWidth="31" Padding="8,6" Command="{Binding DeleteFeaturesCommand}"
+                            <Button MinWidth="26" Padding="6,3" Command="{Binding DeleteFeaturesCommand}"
                                     ToolTip.Tip="Удалить выбранные особенности" AutomationProperties.Name="Удалить выбранные особенности">
                                 <Path Data="M1,3 L13,3 M5,3 L5,1 9,1 9,3 M3,5 L4,13 10,13 11,5"
                                       Stroke="{DynamicResource InkBrush}" StrokeThickness="1.5"/>
@@ -219,10 +179,10 @@
             </Grid>
         </Grid>
 
-        <Grid Grid.Row="1" Margin="14,12,14,12" RowDefinitions="Auto,*,Auto"
+        <Grid Grid.Row="1" Margin="6,5,6,6" RowDefinitions="Auto,*,Auto"
               IsVisible="{Binding #BestiaryMode.IsSelected}">
             <TextBox Grid.Row="0" Text="{Binding BestiarySearchText, Mode=TwoWay}" Watermark="Поиск по имени монстра"
-                     AutomationProperties.Name="Поиск по имени монстра" Margin="0,0,0,12" MinHeight="36" VerticalContentAlignment="Center"/>
+                     AutomationProperties.Name="Поиск по имени монстра" Margin="0,0,0,5" MinHeight="26" VerticalContentAlignment="Center"/>
             <ListBox x:Name="BestiaryList" Grid.Row="1" Classes="catalog" Background="Transparent"
                      BorderThickness="0" Padding="0" ItemsSource="{Binding BestiaryEntries}"
                      SelectedItem="{Binding SelectedBestiaryEntry, Mode=TwoWay}"
@@ -230,7 +190,7 @@
                 <ListBox.ItemTemplate>
                     <DataTemplate>
                         <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="4">
-                            <TextBlock Text="{Binding Name}" TextWrapping="Wrap" FontSize="17" FontWeight="SemiBold"/>
+                            <TextBlock Text="{Binding Name}" TextWrapping="Wrap" FontSize="14" FontWeight="SemiBold"/>
                             <Border Grid.Column="1" Background="{DynamicResource RaisedBrush}" Padding="8,3"
                                     VerticalAlignment="Center" CornerRadius="6">
                                 <TextBlock Text="{Binding Level, StringFormat='Ур. {0}'}" Foreground="{DynamicResource AccentBrush}"
@@ -260,7 +220,7 @@
             </ListBox>
             <StackPanel Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="5"
                         IsVisible="{Binding !ItemCount, ElementName=BestiaryList}">
-                <TextBlock Text="Монстры не найдены" FontSize="20" FontWeight="SemiBold" TextAlignment="Center"/>
+                <TextBlock Text="Монстры не найдены" FontSize="15" FontWeight="SemiBold" TextAlignment="Center"/>
                 <TextBlock Text="{Binding EmptyBestiaryMessage}" Foreground="{DynamicResource MutedBrush}"
                            TextWrapping="Wrap" TextAlignment="Center"/>
             </StackPanel>

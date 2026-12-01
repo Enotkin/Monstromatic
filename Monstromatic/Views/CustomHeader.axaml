@@ -3,8 +3,8 @@
              x:Class="Monstromatic.Views.CustomHeader" x:Name="Root">
     <UserControl.Styles>
         <Style Selector="Button.windowAction">
-            <Setter Property="Width" Value="32" />
-            <Setter Property="Height" Value="32" />
+            <Setter Property="Width" Value="26" />
+            <Setter Property="Height" Value="26" />
             <Setter Property="Padding" Value="0" />
             <Setter Property="BorderThickness" Value="0" />
             <Setter Property="Background" Value="Transparent" />
@@ -14,16 +14,14 @@
         </Style>
     </UserControl.Styles>
     <Border Background="{Binding Background, ElementName=Root}" BorderBrush="{DynamicResource LineBrush}"
-            BorderThickness="0,0,0,1" Padding="14,9,9,9">
-        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
-            <Grid Background="Transparent" ColumnDefinitions="Auto,*" ColumnSpacing="9"
+            BorderThickness="0,0,0,1" Padding="6,2,3,2">
+        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="5">
+            <Grid Background="Transparent" ColumnDefinitions="Auto,*" ColumnSpacing="6"
                   PointerPressed="TitlePressed" ToolTip.Tip="{Binding Heading, ElementName=Root}">
-                <Image Name="BrandMark" Width="37" Height="37" IsHitTestVisible="False" />
+                <Image Name="BrandMark" Width="18" Height="18" IsHitTestVisible="False" />
                 <StackPanel Grid.Column="1" VerticalAlignment="Center" IsHitTestVisible="False">
-                    <TextBlock Text="{Binding Caption, ElementName=Root}" Foreground="{Binding Foreground, ElementName=Root}"
-                               FontSize="10" FontWeight="Bold" LetterSpacing="1.4" />
                     <TextBlock Text="{Binding Heading, ElementName=Root}" Foreground="{DynamicResource InkBrush}"
-                               FontSize="18" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                               FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
                 </StackPanel>
             </Grid>
             <ContentControl Grid.Column="1" Content="{Binding Tools, ElementName=Root}" VerticalAlignment="Center" />

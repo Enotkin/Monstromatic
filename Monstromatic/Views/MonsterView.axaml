@@ -8,17 +8,17 @@
              Design.DataContext="{Binding Source={StaticResource DesignVmLocator}, Path=MonsterViewModel}">
     <UserControl.Styles>
         <Style Selector="Button.card-action, ToggleButton.card-action">
-            <Setter Property="Width" Value="28" />
-            <Setter Property="Height" Value="28" />
+            <Setter Property="Width" Value="24" />
+            <Setter Property="Height" Value="24" />
             <Setter Property="Padding" Value="0" />
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderThickness" Value="0" />
             <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
         </Style>
         <Style Selector="Button.collapse">
-            <Setter Property="Width" Value="26" />
-            <Setter Property="Height" Value="26" />
-            <Setter Property="CornerRadius" Value="13" />
+            <Setter Property="Width" Value="22" />
+            <Setter Property="Height" Value="22" />
+            <Setter Property="CornerRadius" Value="11" />
             <Setter Property="Padding" Value="0" />
             <Setter Property="Background" Value="{DynamicResource PanelBrush}" />
             <Setter Property="BorderBrush" Value="{DynamicResource GroupAccentBrush}" />
@@ -47,11 +47,11 @@
 
     <Grid ClipToBounds="False">
         <Border Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource LineBrush}"
-                BorderThickness="1" CornerRadius="10" ClipToBounds="False">
+                BorderThickness="1" CornerRadius="5" ClipToBounds="False">
             <DockPanel ClipToBounds="False">
-                <Border DockPanel.Dock="Top" Background="{DynamicResource GroupCardBrush}" CornerRadius="9,9,0,0"
-                        Padding="5,6,7,6">
-                    <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="4">
+                <Border DockPanel.Dock="Top" Background="{DynamicResource GroupCardBrush}" CornerRadius="4,4,0,0"
+                        Padding="3,3,3,3">
+                    <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="3">
                         <Button Name="HideButton" Classes="collapse" Click="ChangeExpandState"
                                 AutomationProperties.Name="Свернуть карточку монстра"
                                 ToolTip.Tip="Свернуть карточку монстра">
@@ -73,7 +73,7 @@
                             <Grid>
                                 <TextBlock Name="MonsterNameText" Text="{Binding Name}"
                                            VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
-                                           FontSize="15" FontWeight="SemiBold" />
+                                           FontSize="12" FontWeight="SemiBold" />
                                 <TextBox Name="MonsterNameEditor" Text="{Binding EditableName, Mode=TwoWay}"
                                          MinWidth="0" Padding="3,1" VerticalContentAlignment="Center" IsVisible="False"
                                          LostFocus="MonsterNameEditor_OnLostFocus" KeyDown="MonsterNameEditor_OnKeyDown" />
@@ -81,7 +81,7 @@
                         </Border>
                         <NumericUpDown Grid.Column="2" Classes="monster-level" Value="{Binding Levell, Mode=TwoWay}"
                                        IsEnabled="{Binding !#DeathButton.IsChecked}"
-                                       Width="79" Height="29" Padding="4,0" Increment="2" FormatString="0"
+                                       Width="67" Height="24" Padding="4,0" Increment="2" FormatString="0"
                                        ToolTip.Tip="Личный уровень монстра" AutomationProperties.Name="Личный уровень монстра">
                             <NumericUpDown.InnerLeftContent>
                                 <TextBlock Text="Ур." FontSize="11" Foreground="{StaticResource MutedBrush}"

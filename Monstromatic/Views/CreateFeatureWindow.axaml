@@ -5,13 +5,13 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
         d:DesignWidth="520"
-        d:DesignHeight="608"
+        d:DesignHeight="520"
         x:Class="Monstromatic.Views.CreateFeatureWindow" Classes="dialog"
         Title="Создать особенность"
         Width="520"
-        Height="608"
+        Height="520"
         MinWidth="460"
-        MinHeight="500"
+        MinHeight="400"
         CanResize="True"
         ShowInTaskbar="False"
         WindowStartupLocation="CenterOwner">
@@ -31,16 +31,12 @@
 
     <DockPanel>
         <views:DialogHeader DockPanel.Dock="Top" />
-        <Grid RowDefinitions="Auto,*,Auto" Margin="22">
-            <StackPanel Grid.Row="0" Spacing="6" Margin="0,0,0,18">
-                <TextBlock Classes="overline" Text="МАСТЕРСКАЯ · ОСОБЕННОСТИ" />
-                <TextBlock Text="Создать особенность"
-                           FontSize="24"
-                           FontWeight="SemiBold" />
+        <Grid RowDefinitions="Auto,*,Auto" Margin="12">
+            <StackPanel Grid.Row="0" Spacing="6" Margin="0,0,0,8">
             </StackPanel>
 
             <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
-                <StackPanel Spacing="14" Margin="0,0,8,8">
+                <StackPanel Spacing="5" Margin="0,0,8,8">
                     <StackPanel Spacing="5">
                         <TextBlock Classes="form-label" Text="Название" />
                         <TextBox Text="{Binding Name}"
@@ -87,7 +83,7 @@
                                     <Button Grid.Row="0"
                                             Grid.Column="2"
                                             Width="34"
-                                            Height="34"
+                                            Height="28"
                                             Margin="7,0,0,0"
                                             Padding="6"
                                             VerticalAlignment="Center"
@@ -115,7 +111,7 @@
                                  Watermark="Введите комментарий"
                                  AcceptsReturn="True"
                                  TextWrapping="Wrap"
-                                 MinHeight="90"
+                                 MinHeight="64"
                                  MaxLength="1000" />
                     </StackPanel>
                 </StackPanel>
@@ -125,7 +121,7 @@
                         Orientation="Horizontal"
                         HorizontalAlignment="Right"
                         Spacing="9"
-                        Margin="0,16,0,0">
+                        Margin="0,8,0,0">
                 <Button Content="Отмена" IsCancel="True" Click="CancelButton_OnClick" />
                 <Button Classes="primary" Content="Создать особенность"
                         IsEnabled="{Binding CanSave}" Click="SaveButton_OnClick" />

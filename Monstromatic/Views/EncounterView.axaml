@@ -9,30 +9,30 @@
         Title="{Binding Name}" Background="{DynamicResource CanvasBrush}"
         SystemDecorations="BorderOnly" CanResize="True" CanMinimize="False" CanMaximize="False"
         ExtendClientAreaChromeHints="NoChrome" ExtendClientAreaToDecorationsHint="True"
-        ExtendClientAreaTitleBarHeightHint="0" Width="510" MinWidth="450" MinHeight="300"
+        ExtendClientAreaTitleBarHeightHint="0" Width="420" MinWidth="400" MinHeight="180"
         SizeToContent="Height">
     <Border Name="EncounterFrame" BorderBrush="{DynamicResource GroupAccentBrush}" BorderThickness="1">
         <Grid RowDefinitions="Auto,*">
-            <Border BorderBrush="{DynamicResource GroupAccentBrush}" BorderThickness="0,0,0,4">
+            <Border BorderBrush="{DynamicResource GroupAccentBrush}" BorderThickness="0,0,0,2">
                 <views:CustomHeader Name="EncounterHeader" Heading="{Binding Name}" Caption="ГРУППА МОНСТРОВ"
                                     Background="{DynamicResource GroupHeaderBrush}" Foreground="{DynamicResource GroupAccentBrush}">
                     <views:CustomHeader.Tools>
-                        <StackPanel Orientation="Horizontal" Spacing="8">
+                        <StackPanel Orientation="Horizontal" Spacing="4">
                             <Border Name="LevelBadge" Background="{DynamicResource PanelBrush}" CornerRadius="7"
                                     BorderBrush="{DynamicResource GroupAccentBrush}" BorderThickness="1">
                                 <StackPanel Orientation="Horizontal" Spacing="3" VerticalAlignment="Center">
-                                    <Button Name="LevelDownButton" Width="26" Height="30" Padding="0" Background="Transparent"
+                                    <Button Name="LevelDownButton" Width="22" Height="24" Padding="0" Background="Transparent"
                                             BorderThickness="0" Content="−" Command="{Binding RemoveLevelCommand}"
                                             AutomationProperties.Name="Понизить уровень" ToolTip.Tip="Понизить уровень на 2" />
-                                    <TextBlock Text="{Binding Level, StringFormat='Ур. {0}'}" MinWidth="35"
+                                    <TextBlock Text="{Binding Level, StringFormat='Ур. {0}'}" MinWidth="32"
                                                FontSize="13" FontWeight="Bold" VerticalAlignment="Center" TextAlignment="Center"
                                                Foreground="{DynamicResource GroupAccentBrush}" />
-                                    <Button Name="LevelUpButton" Width="26" Height="30" Padding="0" Background="Transparent"
+                                    <Button Name="LevelUpButton" Width="22" Height="24" Padding="0" Background="Transparent"
                                             BorderThickness="0" Content="+" Command="{Binding AddLevelCommand}"
                                             AutomationProperties.Name="Повысить уровень" ToolTip.Tip="Повысить уровень на 2" />
                                 </StackPanel>
                             </Border>
-                            <Button Name="GroupActionsButton" Width="33" Height="32" Padding="0"
+                            <Button Name="GroupActionsButton" Width="26" Height="24" Padding="0"
                                     AutomationProperties.Name="Действия группы" ToolTip.Tip="Действия группы">
                                 <PathIcon Width="14" Height="12" Foreground="{DynamicResource InkBrush}"
                                           Data="M0,0 H16 V2 H0 Z M0,6 H16 V8 H0 Z M0,12 H16 V14 H0 Z" />
@@ -50,14 +50,14 @@
                 </views:CustomHeader>
             </Border>
 
-            <Grid Grid.Row="1" Name="ExpandableGrid" RowDefinitions="Auto,Auto,*" Margin="12,0,12,8">
-                <Border IsVisible="{Binding HasDescriptions}" Margin="0,10,0,0"
-                        Background="{StaticResource PanelBrush}" CornerRadius="7" MaxHeight="106">
+            <Grid Grid.Row="1" Name="ExpandableGrid" RowDefinitions="Auto,Auto,*" Margin="5,0,5,4">
+                <Border IsVisible="{Binding HasDescriptions}" Margin="0,4,0,0"
+                        Background="{StaticResource PanelBrush}" CornerRadius="7" MaxHeight="72">
                     <ScrollViewer VerticalScrollBarVisibility="Auto">
-                        <ItemsControl ItemsSource="{Binding DescriptiveFeatures}" Margin="10,5">
+                        <ItemsControl ItemsSource="{Binding DescriptiveFeatures}" Margin="6,3">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <Border Margin="0,4" Padding="8,0" BorderThickness="2,0,0,0"
+                                    <Border Margin="0,2" Padding="8,0" BorderThickness="2,0,0,0"
                                             BorderBrush="{StaticResource AccentFillBrush}">
                                         <TextBlock Text="{Binding Description}" TextWrapping="Wrap" FontSize="13"
                                                    Foreground="{StaticResource MutedBrush}" />
@@ -67,15 +67,15 @@
                         </ItemsControl>
                     </ScrollViewer>
                 </Border>
-                <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto,Auto,Auto" ColumnSpacing="6" Margin="1,9,1,7">
+                <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto,Auto,Auto" ColumnSpacing="6" Margin="1,4,1,3">
                     <TextBlock Classes="overline" Text="УЧАСТНИКИ" VerticalAlignment="Center" />
                     <Border Grid.Column="1" Height="1" Margin="6,0" Background="{StaticResource LineBrush}" VerticalAlignment="Center" />
-                    <Button Grid.Column="2" Width="27" Height="25" Padding="0" Content="−"
+                    <Button Grid.Column="2" Width="23" Height="22" Padding="0" Content="−"
                             IsEnabled="{Binding !!Monsters.Count}" Command="{Binding RemoveMonsterCommand}"
                             ToolTip.Tip="Убрать монстра" AutomationProperties.Name="Убрать монстра из группы" />
                     <TextBlock Grid.Column="3" MinWidth="17" TextAlignment="Center" VerticalAlignment="Center"
                                Text="{Binding Monsters.Count}" FontWeight="SemiBold" />
-                    <Button Grid.Column="4" Width="27" Height="25" Padding="0" Content="+"
+                    <Button Grid.Column="4" Width="23" Height="22" Padding="0" Content="+"
                             Command="{Binding AddMonsterCommand}" ToolTip.Tip="Добавить монстра"
                             AutomationProperties.Name="Добавить монстра в группу" />
                 </Grid>
@@ -86,7 +86,7 @@
                     <ItemsControl Name="MonsterItemControl" ItemsSource="{Binding Monsters}" ClipToBounds="False">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate DataType="{x:Type vm:MonsterViewModel}">
-                                <views:MonsterView Margin="0,1,0,7" />
+                                <views:MonsterView Margin="0,0,0,4" />
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>

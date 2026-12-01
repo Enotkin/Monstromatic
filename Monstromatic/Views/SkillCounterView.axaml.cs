@@ -1,4 +1,4 @@
-﻿using Avalonia.Markup.Xaml;
+using Avalonia.Markup.Xaml;
 using ReactiveUI.Avalonia;
 using System;
 using System.Linq;
@@ -13,11 +13,11 @@ namespace Monstromatic.Views;
 
 public partial class SkillCounterView : ReactiveUserControl<SkillCounterViewModel>
 {
-    private const double BodyHeight = 66;
-    private const double ExpandedHeight = 88;
+    private const double BodyHeight = 50;
+    private const double ExpandedHeight = 72;
     // Grow mostly down from the top of the value row, keeping the original
     // pointer position over the enlarged number rather than its title.
-    private const double ScaleAnchorY = 20;
+    private const double ScaleAnchorY = 16;
     private SkillLensPanel? _lensPanel;
     private readonly Grid _lens;
     private readonly Grid _actions;

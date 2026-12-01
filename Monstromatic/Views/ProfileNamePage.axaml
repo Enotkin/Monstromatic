@@ -1,11 +1,11 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="Monstromatic.Views.ProfileNamePage">
-    <Grid RowDefinitions="Auto,Auto,Auto" Margin="24" VerticalAlignment="Center">
+    <Grid RowDefinitions="Auto,Auto,Auto" Margin="12" VerticalAlignment="Center">
         <StackPanel Spacing="6">
             <TextBlock Text="ПРОФИЛИ" FontSize="11" FontWeight="Bold" LetterSpacing="1.6"
                        Foreground="{DynamicResource AccentBrush}" />
-            <TextBlock Text="{Binding Heading}" FontSize="22" FontWeight="SemiBold" TextWrapping="Wrap" />
+            <TextBlock Text="{Binding Heading}" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap" />
         </StackPanel>
 
         <StackPanel Grid.Row="1" Margin="0,18,0,12" Spacing="5">
@@ -15,9 +15,9 @@
                        TextWrapping="Wrap" />
         </StackPanel>
 
-        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
-            <Button Height="36" Padding="14,0" Content="Отмена" Click="CancelButton_OnClick" />
-            <Button Height="36" Padding="14,0" Classes="primary" Content="Сохранить" IsDefault="True"
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="5">
+            <Button Height="28" Padding="14,0" Content="Отмена" Click="CancelButton_OnClick" />
+            <Button Height="28" Padding="14,0" Classes="primary" Content="Сохранить" IsDefault="True"
                     IsEnabled="{Binding CanSave}" Click="SaveButton_OnClick" />
         </StackPanel>
     </Grid>

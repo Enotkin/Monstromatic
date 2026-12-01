@@ -5,25 +5,21 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
         d:DesignWidth="520"
-        d:DesignHeight="540"
+        d:DesignHeight="460"
         x:Class="Monstromatic.Views.QualityLevelsWindow" Classes="dialog"
         Title="Типы монстров"
         Width="520"
-        Height="540"
+        Height="460"
         MinWidth="460"
-        MinHeight="420"
+        MinHeight="350"
         CanResize="True"
         ShowInTaskbar="False"
         WindowStartupLocation="CenterOwner">
 
     <DockPanel>
         <views:DialogHeader DockPanel.Dock="Top" />
-        <Grid RowDefinitions="Auto,Auto,*,Auto,Auto" Margin="22">
-            <StackPanel Grid.Row="0" Spacing="6" Margin="0,0,0,18">
-                <TextBlock Classes="overline" Text="НАСТРОЙКИ ПРОФИЛЯ" />
-                <TextBlock Text="Типы монстров"
-                           FontSize="24"
-                           FontWeight="SemiBold" />
+        <Grid RowDefinitions="Auto,Auto,*,Auto,Auto" Margin="12">
+            <StackPanel Grid.Row="0" Spacing="6" Margin="0,0,0,8">
                 <TextBlock Text="Для каждого типа задайте стартовый уровень монстра."
                            Foreground="{DynamicResource MutedBrush}"
                            TextWrapping="Wrap" />
@@ -39,7 +35,7 @@
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
                             <Border Margin="0,0,0,8"
-                                    Padding="12,10"
+                                    Padding="8,6"
                                     Background="{DynamicResource PanelBrush}"
                                     BorderBrush="{DynamicResource LineBrush}"
                                     BorderThickness="1"
@@ -47,7 +43,7 @@
                                 <Grid ColumnDefinitions="*,Auto,Auto" RowDefinitions="Auto,Auto">
                                     <TextBox Grid.Row="0"
                                              Grid.Column="0"
-                                             Height="34"
+                                             Height="28"
                                              Margin="0,0,10,0"
                                              VerticalAlignment="Center"
                                              Text="{Binding Name}" AutomationProperties.Name="Тип монстра"
@@ -56,7 +52,7 @@
                                     <NumericUpDown Grid.Row="0"
                                                    Grid.Column="1"
                                                    Width="110"
-                                                   Height="34"
+                                                   Height="28"
                                                    VerticalAlignment="Center"
                                                    Value="{Binding Level}" AutomationProperties.Name="Стартовый уровень"
                                                    Increment="2"
@@ -67,7 +63,7 @@
                                     <Button Grid.Row="0"
                                             Grid.Column="2"
                                             Width="34"
-                                            Height="34"
+                                            Height="28"
                                             Margin="7,0,0,0"
                                             Padding="6"
                                             VerticalAlignment="Center"
@@ -94,7 +90,7 @@
             </ScrollViewer>
 
             <Button Grid.Row="3"
-                    Height="38"
+                    Height="28"
                     Margin="0,6,8,0"
                     HorizontalAlignment="Stretch"
                     HorizontalContentAlignment="Center"
@@ -102,7 +98,7 @@
                     Command="{Binding AddQualityCommand}"
                     Content="+  Добавить тип" />
 
-            <Grid Grid.Row="4" ColumnDefinitions="*,Auto" Margin="0,16,0,0">
+            <Grid Grid.Row="4" ColumnDefinitions="*,Auto" Margin="0,8,0,0">
                 <TextBlock Grid.Column="0"
                            VerticalAlignment="Center"
                            Text="{Binding ValidationMessage}"
@@ -110,8 +106,8 @@
                            FontSize="12"
                            TextWrapping="Wrap" />
                 <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="9">
-                    <Button Height="36" Padding="14,0" Content="Отмена" Click="CancelButton_OnClick" />
-                    <Button Height="36" Padding="14,0" Classes="primary" Content="{Binding ConfirmButtonTooltip}"
+                    <Button Height="28" Padding="14,0" Content="Отмена" Click="CancelButton_OnClick" />
+                    <Button Height="28" Padding="14,0" Classes="primary" Content="{Binding ConfirmButtonTooltip}"
                             IsEnabled="{Binding CanSave}" Click="SaveButton_OnClick" />
                 </StackPanel>
             </Grid>

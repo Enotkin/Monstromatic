@@ -6,7 +6,7 @@
         WindowStartupLocation="CenterOwner">
     <DockPanel>
         <views:DialogHeader DockPanel.Dock="Top" />
-        <Grid Margin="24" RowDefinitions="*,Auto">
+        <Grid Margin="12" RowDefinitions="*,Auto">
             <StackPanel Grid.Row="0" Spacing="6" VerticalAlignment="Center">
                 <TextBlock Text="Monstromatic" FontSize="28" FontWeight="SemiBold" />
                 <TextBlock Text="Мастерская монстров для настольных ролевых игр."

@@ -6,13 +6,13 @@
         CanResize="False" ShowInTaskbar="False" WindowStartupLocation="CenterOwner">
     <DockPanel>
         <views:DialogHeader DockPanel.Dock="Top" />
-        <Grid Margin="24" RowDefinitions="Auto,*,Auto">
+        <Grid Margin="12" RowDefinitions="Auto,*,Auto">
             <TextBlock Classes="overline" Text="НАСТРОЙКИ ПРОФИЛЯ" />
             <TextBlock x:Name="ConfirmationTextBlock" Grid.Row="1" Margin="0,12,0,12"
-                       FontSize="21" FontWeight="SemiBold" TextWrapping="Wrap" />
-            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
-                <Button Height="36" Padding="14,0" Content="Отмена" IsCancel="True" Click="ButtonNo_OnClick" />
-                <Button Height="36" Padding="14,0" Classes="primary" Content="Сбросить" Click="ButtonYes_OnClick" />
+                       FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" />
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="5">
+                <Button Height="28" Padding="14,0" Content="Отмена" IsCancel="True" Click="ButtonNo_OnClick" />
+                <Button Height="28" Padding="14,0" Classes="primary" Content="Сбросить" Click="ButtonYes_OnClick" />
             </StackPanel>
         </Grid>
     </DockPanel>

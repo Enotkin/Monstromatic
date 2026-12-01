@@ -4,14 +4,14 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:views="clr-namespace:Monstromatic.Views;assembly=Monstromatic"
         mc:Ignorable="d"
-        d:DesignWidth="1040"
-        d:DesignHeight="620"
+        d:DesignWidth="900"
+        d:DesignHeight="520"
         x:Class="Monstromatic.Views.SkillsEditorWindow" Classes="dialog"
         Title="Скиллы"
-        Width="1040"
-        Height="620"
-        MinWidth="820"
-        MinHeight="520"
+        Width="900"
+        Height="520"
+        MinWidth="760"
+        MinHeight="420"
         CanResize="True"
         ShowInTaskbar="False"
         WindowStartupLocation="CenterOwner">
@@ -28,13 +28,9 @@
     <DockPanel>
         <views:DialogHeader DockPanel.Dock="Top" />
         <Panel x:Name="Pages">
-            <Grid RowDefinitions="Auto,*,Auto" Margin="22">
+            <Grid RowDefinitions="Auto,*,Auto" Margin="12">
 
-                <StackPanel Grid.Row="0" Spacing="6" Margin="0,0,0,18">
-                    <TextBlock Classes="overline" Text="НАСТРОЙКИ ПРОФИЛЯ" />
-                    <TextBlock Text="Скиллы"
-                               FontSize="24"
-                               FontWeight="SemiBold" />
+                <StackPanel Grid.Row="0" Spacing="6" Margin="0,0,0,8">
                     <TextBlock Text="Изменения скиллов сразу видны на монстре-примере."
                                Foreground="{DynamicResource MutedBrush}"
                                TextWrapping="Wrap" />
@@ -50,18 +46,18 @@
                         <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto"
                                       HorizontalScrollBarVisibility="Disabled">
                             <views:MonsterView Classes="preview" DataContext="{Binding PreviewMonster}"
-                                               VerticalAlignment="Top" Margin="1,18,1,54" />
+                                               VerticalAlignment="Top" Margin="1,10,1,40" />
                         </ScrollViewer>
                     </Grid>
 
                     <Border Grid.Column="1"
                             Width="1"
-                            Margin="16,0"
+                            Margin="10,0"
                             Background="{DynamicResource LineBrush}" />
 
                     <!-- Набор скиллов -->
                     <DockPanel Grid.Column="2" LastChildFill="True">
-                        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8" Margin="0,0,0,10">
+                        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="5" Margin="0,0,0,10">
                             <TextBlock Classes="overline" Text="НАБОР СКИЛЛОВ" VerticalAlignment="Center" />
                             <Border Padding="6,1" Background="{DynamicResource RaisedBrush}" CornerRadius="5">
                                 <TextBlock Text="{Binding Skills.Count}" FontWeight="SemiBold" FontSize="11"
@@ -69,7 +65,7 @@
                             </Border>
                         </StackPanel>
                         <Button DockPanel.Dock="Bottom"
-                                Height="38"
+                                Height="28"
                                 Margin="0,8,8,0"
                                 HorizontalAlignment="Stretch"
                                 HorizontalContentAlignment="Center"
@@ -82,7 +78,7 @@
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
                                         <Border Margin="0,0,0,8"
-                                                Padding="12,10"
+                                                Padding="8,6"
                                                 Background="{DynamicResource PanelBrush}"
                                                 BorderBrush="{DynamicResource LineBrush}"
                                                 BorderThickness="1"
@@ -90,14 +86,14 @@
                                             <Grid ColumnDefinitions="Auto,*,Auto">
                                                 <TextBlock Grid.Column="0"
                                                            Text="{Binding Number}"
-                                                           FontSize="30"
+                                                           FontSize="20"
                                                            FontWeight="Light"
                                                            Foreground="{DynamicResource AccentBrush}"
                                                            VerticalAlignment="Center"
                                                            Margin="2,0,14,0" />
 
-                                                <StackPanel Grid.Column="1" Spacing="8">
-                                                    <TextBox Height="34"
+                                                <StackPanel Grid.Column="1" Spacing="5">
+                                                    <TextBox Height="28"
                                                              Text="{Binding Name}" AutomationProperties.Name="Название скилла"
                                                              Watermark="Название, например: Атака"
                                                              MaxLength="60" />
@@ -105,7 +101,7 @@
                                                     <Grid ColumnDefinitions="*,*,*">
                                                         <StackPanel Grid.Column="0" Margin="0,0,8,0">
                                                             <TextBlock Classes="field-label" Text="Тег" />
-                                                            <TextBox Height="32"
+                                                            <TextBox Height="26"
                                                                      Text="{Binding Tag}" AutomationProperties.Name="Тег скилла"
                                                                      Watermark="Attack"
                                                                      MaxLength="40"
@@ -113,7 +109,7 @@
                                                         </StackPanel>
                                                         <StackPanel Grid.Column="1" Margin="0,0,8,0">
                                                             <TextBlock Classes="field-label" Text="База" />
-                                                            <NumericUpDown Height="32"
+                                                            <NumericUpDown Height="26"
                                                                            Value="{Binding BaseModifier}" AutomationProperties.Name="Базовый модификатор"
                                                                            Increment="0.5"
                                                                            Minimum="0"
@@ -122,7 +118,7 @@
                                                         </StackPanel>
                                                         <StackPanel Grid.Column="2">
                                                             <TextBlock Classes="field-label" Text="Буст" />
-                                                            <NumericUpDown Height="32"
+                                                            <NumericUpDown Height="26"
                                                                            Value="{Binding BoostValue}" AutomationProperties.Name="Модификатор буста"
                                                                            Increment="1"
                                                                            Minimum="0"
@@ -140,7 +136,7 @@
 
                                                 <Button Grid.Column="2"
                                                         Width="34"
-                                                        Height="34"
+                                                        Height="28"
                                                         Margin="10,0,0,0"
                                                         Padding="6"
                                                         VerticalAlignment="Top"
@@ -159,7 +155,7 @@
                     </DockPanel>
                 </Grid>
 
-                <Grid Grid.Row="2" ColumnDefinitions="*,Auto" Margin="0,16,0,0">
+                <Grid Grid.Row="2" ColumnDefinitions="*,Auto" Margin="0,8,0,0">
                     <TextBlock Grid.Column="0"
                                VerticalAlignment="Center"
                                Text="{Binding ValidationMessage}"
@@ -167,8 +163,8 @@
                                FontSize="12"
                                TextWrapping="Wrap" />
                     <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="9">
-                        <Button Height="36" Padding="14,0" Content="Отмена" Click="CancelButton_OnClick" />
-                        <Button Height="36" Padding="14,0" Classes="primary" Content="{Binding ConfirmButtonTooltip}"
+                        <Button Height="28" Padding="14,0" Content="Отмена" Click="CancelButton_OnClick" />
+                        <Button Height="28" Padding="14,0" Classes="primary" Content="{Binding ConfirmButtonTooltip}"
                                 IsEnabled="{Binding CanSave}" Click="SaveButton_OnClick" />
                     </StackPanel>
                 </Grid>
