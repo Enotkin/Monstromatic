@@ -48,8 +48,9 @@
                         <Button Name="HideButton" Classes="collapse" Click="ChangeExpandState"
                                 AutomationProperties.Name="Свернуть карточку монстра"
                                 ToolTip.Tip="Свернуть карточку монстра">
-                            <Path Name="CollapseChevron" Data="M 1 7 L 6 2 L 11 7"
-                                  Stroke="{DynamicResource GroupAccentBrush}" StrokeThickness="1.8">
+                            <Path Name="CollapseChevron" Width="12" Height="8" Data="M 1 6.5 L 6 1.5 L 11 6.5"
+                                  Stroke="{DynamicResource GroupAccentBrush}" StrokeThickness="1.8"
+                                  StrokeLineCap="Round" StrokeJoin="Round" RenderTransformOrigin="50%,50%">
                                 <Path.RenderTransform>
                                     <RotateTransform Angle="0">
                                         <RotateTransform.Transitions>
@@ -93,7 +94,8 @@
                     </Grid>
                 </Border>
 
-                <ItemsControl Name="ExpanderGrid" ItemsSource="{Binding SkillsVm}" ClipToBounds="False" ZIndex="1"
+                <ItemsControl Name="ExpanderGrid" ItemsSource="{Binding SkillsVm}" IsVisible="{Binding IsExpanded}"
+                              ClipToBounds="False" ZIndex="1"
                               IsEnabled="{Binding !#DeathButton.IsChecked}">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>

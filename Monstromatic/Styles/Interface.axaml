@@ -131,6 +131,53 @@
         <Setter Property="LetterSpacing"
                 Value="1.3" />
     </Style>
+    <Style Selector="Border.scroll-fade">
+        <Setter Property="Height"
+                Value="44" />
+        <Setter Property="IsHitTestVisible"
+                Value="False" />
+        <Setter Property="IsVisible"
+                Value="False" />
+        <Setter Property="OpacityMask">
+            <LinearGradientBrush StartPoint="0%,0%"
+                                 EndPoint="100%,0%">
+                <GradientStop Color="#00FFFFFF"
+                              Offset="0" />
+                <GradientStop Color="White"
+                              Offset="0.15" />
+                <GradientStop Color="White"
+                              Offset="0.85" />
+                <GradientStop Color="#00FFFFFF"
+                              Offset="1" />
+            </LinearGradientBrush>
+        </Setter>
+    </Style>
+    <Style Selector="Border.scroll-fade.top">
+        <Setter Property="VerticalAlignment"
+                Value="Top" />
+        <Setter Property="Background">
+            <LinearGradientBrush StartPoint="0%,0%"
+                                 EndPoint="0%,100%">
+                <GradientStop Color="#B053396E"
+                              Offset="0" />
+                <GradientStop Color="#0053396E"
+                              Offset="1" />
+            </LinearGradientBrush>
+        </Setter>
+    </Style>
+    <Style Selector="Border.scroll-fade.bottom">
+        <Setter Property="VerticalAlignment"
+                Value="Bottom" />
+        <Setter Property="Background">
+            <LinearGradientBrush StartPoint="0%,100%"
+                                 EndPoint="0%,0%">
+                <GradientStop Color="#B053396E"
+                              Offset="0" />
+                <GradientStop Color="#0053396E"
+                              Offset="1" />
+            </LinearGradientBrush>
+        </Setter>
+    </Style>
     <Style Selector="ScrollBar">
         <Setter Property="Background"
                 Value="Transparent" />

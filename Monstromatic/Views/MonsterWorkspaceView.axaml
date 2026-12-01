@@ -298,61 +298,9 @@
                         </ItemsControl>
                     </ScrollViewer>
                     <Border x:Name="FeatureFadeTop"
-                            Height="44"
-                            VerticalAlignment="Top"
-                            IsHitTestVisible="False"
-                            IsVisible="False">
-                        <Border.OpacityMask>
-                            <LinearGradientBrush StartPoint="0%,0%"
-                                                 EndPoint="100%,0%">
-                                <GradientStop Color="#00FFFFFF"
-                                              Offset="0" />
-                                <GradientStop Color="White"
-                                              Offset="0.15" />
-                                <GradientStop Color="White"
-                                              Offset="0.85" />
-                                <GradientStop Color="#00FFFFFF"
-                                              Offset="1" />
-                            </LinearGradientBrush>
-                        </Border.OpacityMask>
-                        <Border.Background>
-                            <LinearGradientBrush StartPoint="0%,0%"
-                                                 EndPoint="0%,100%">
-                                <GradientStop Color="#B053396E"
-                                              Offset="0" />
-                                <GradientStop Color="#0053396E"
-                                              Offset="1" />
-                            </LinearGradientBrush>
-                        </Border.Background>
-                    </Border>
+                            Classes="scroll-fade top" />
                     <Border x:Name="FeatureFadeBottom"
-                            Height="44"
-                            VerticalAlignment="Bottom"
-                            IsHitTestVisible="False"
-                            IsVisible="False">
-                        <Border.OpacityMask>
-                            <LinearGradientBrush StartPoint="0%,0%"
-                                                 EndPoint="100%,0%">
-                                <GradientStop Color="#00FFFFFF"
-                                              Offset="0" />
-                                <GradientStop Color="White"
-                                              Offset="0.15" />
-                                <GradientStop Color="White"
-                                              Offset="0.85" />
-                                <GradientStop Color="#00FFFFFF"
-                                              Offset="1" />
-                            </LinearGradientBrush>
-                        </Border.OpacityMask>
-                        <Border.Background>
-                            <LinearGradientBrush StartPoint="0%,0%"
-                                                 EndPoint="0%,100%">
-                                <GradientStop Color="#0053396E"
-                                              Offset="0" />
-                                <GradientStop Color="#B053396E"
-                                              Offset="1" />
-                            </LinearGradientBrush>
-                        </Border.Background>
-                    </Border>
+                            Classes="scroll-fade bottom" />
                 </Grid>
                 <TextBlock Grid.Row="2"
                            Text="В этой категории пока нет особенностей."

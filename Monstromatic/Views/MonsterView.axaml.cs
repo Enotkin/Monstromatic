@@ -13,17 +13,32 @@ namespace Monstromatic.Views
 {
     public partial class MonsterView : UserControl
     {
+        internal static readonly RoutedEvent<RoutedEventArgs> ExpansionToggledEvent =
+            RoutedEvent.Register<MonsterView, RoutedEventArgs>("ExpansionToggled", RoutingStrategies.Bubble);
+
         public MonsterView()
         {
             InitializeComponent();
+            ExpanderGrid.PropertyChanged += OnExpanderVisibilityChanged;
         }
 
         private void ChangeExpandState(object sender, RoutedEventArgs routedEventArgs)
         {
-            var expanded = !ExpanderGrid.IsVisible;
+            if (DataContext is not MonsterViewModel monster)
+                return;
+
+            monster.IsExpanded = !monster.IsExpanded;
+            RaiseEvent(new RoutedEventArgs(ExpansionToggledEvent));
+        }
+
+        private void OnExpanderVisibilityChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
+        {
+            if (e.Property != IsVisibleProperty)
+                return;
+
+            var expanded = ExpanderGrid.IsVisible;
             if (!expanded)
                 ExpanderGrid.GetVisualDescendants().OfType<SkillLensPanel>().FirstOrDefault()?.ResetSelection();
-            ExpanderGrid.IsVisible = expanded;
             if (CollapseChevron.RenderTransform is RotateTransform rotation)
                 rotation.Angle = expanded ? 0 : 180;
 

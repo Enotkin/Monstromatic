@@ -16,6 +16,8 @@ public partial class MonsterViewModel : ViewModelBase
     private decimal? _levell;
     private string _editableName;
 
+    [Reactive] private bool _isExpanded = true;
+
     public MonsterViewModel(Monster monster)
     {
         _monster = monster;
