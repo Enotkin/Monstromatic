@@ -41,10 +41,13 @@ public partial class MainWindowViewModel : ViewModelBase
     [Reactive] private bool _hasRememberedProfile;
     [Reactive] private bool _isBestiaryMode;
 
-    public string WorkspaceModeButtonText => IsBestiaryMode ? "Конструктор" : "Бестиарий";
+    public string WorkspaceModeLabel => IsBestiaryMode ? "Бестиарий" : "Конструктор";
 
     [ReactiveCommand]
-    private void SwitchWorkspaceMode() => IsBestiaryMode = !IsBestiaryMode;
+    private void SelectConstructorMode() => IsBestiaryMode = false;
+
+    [ReactiveCommand]
+    private void SelectBestiaryMode() => IsBestiaryMode = true;
 
     public MainWindowViewModel(
         IAppSettingsProvider settingsProvider,
@@ -59,7 +62,7 @@ public partial class MainWindowViewModel : ViewModelBase
         _hasRememberedProfile = profileService.RememberedProfileId is not null;
 
         this.WhenAnyValue(x => x.IsBestiaryMode)
-            .Subscribe(_ => this.RaisePropertyChanged(nameof(WorkspaceModeButtonText)));
+            .Subscribe(_ => this.RaisePropertyChanged(nameof(WorkspaceModeLabel)));
 
         ResolveMissingQualityNames();
         ((INotifyCollectionChanged)_bestiaryService.Entries).CollectionChanged += (_, _) =>

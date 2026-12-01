@@ -20,6 +20,47 @@
         WindowStartupLocation="CenterScreen"
         Background="{DynamicResource CanvasBrush}"
         Design.DataContext="{Binding Source={StaticResource DesignVmLocator}, Path=MainWindowVM}">
+    <Window.Styles>
+        <Style Selector="RadioButton.workspaceMode">
+            <Setter Property="Width"
+                    Value="28" />
+            <Setter Property="Height"
+                    Value="22" />
+            <Setter Property="Foreground"
+                    Value="{DynamicResource MutedBrush}" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="Segment"
+                            Background="Transparent"
+                            BorderThickness="1"
+                            CornerRadius="5">
+                        <ContentPresenter Name="PART_ContentPresenter"
+                                          Content="{TemplateBinding Content}"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center" />
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="RadioButton.workspaceMode:pointerover /template/ Border#Segment">
+            <Setter Property="Background"
+                    Value="{DynamicResource RaisedBrush}" />
+        </Style>
+        <Style Selector="RadioButton.workspaceMode:checked">
+            <Setter Property="Foreground"
+                    Value="{DynamicResource InkBrush}" />
+        </Style>
+        <Style Selector="RadioButton.workspaceMode:checked /template/ Border#Segment">
+            <Setter Property="Background"
+                    Value="{DynamicResource AccentFillBrush}" />
+            <Setter Property="BorderBrush"
+                    Value="{DynamicResource ToolTipBorderBrush}" />
+        </Style>
+        <Style Selector="RadioButton.workspaceMode:focus-visible /template/ Border#Segment">
+            <Setter Property="BorderBrush"
+                    Value="{DynamicResource AccentBrush}" />
+        </Style>
+    </Window.Styles>
     <Grid RowDefinitions="Auto,*">
         <views:CustomHeader Heading="Monstromatic"
                             Caption="МАСТЕРСКАЯ МОНСТРОВ"
@@ -28,11 +69,51 @@
             <views:CustomHeader.Tools>
                 <StackPanel Orientation="Horizontal"
                             Spacing="7">
-                    <Button Height="26" MinWidth="112" Padding="8,3"
-                            Command="{Binding SwitchWorkspaceModeCommand}"
-                            Content="{Binding WorkspaceModeButtonText}"
-                            ToolTip.Tip="{Binding WorkspaceModeButtonText, StringFormat='Перейти: {0}'}"
-                            AutomationProperties.Name="{Binding WorkspaceModeButtonText, StringFormat='Перейти: {0}'}" />
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="7">
+                        <Border Background="{DynamicResource CanvasBrush}"
+                                BorderBrush="{DynamicResource LineBrush}"
+                                BorderThickness="1"
+                                CornerRadius="7"
+                                Padding="1">
+                            <StackPanel Orientation="Horizontal"
+                                        Spacing="1">
+                                <RadioButton Classes="workspaceMode"
+                                             GroupName="WorkspaceMode"
+                                             IsChecked="{Binding !IsBestiaryMode, Mode=OneWay}"
+                                             Command="{Binding SelectConstructorModeCommand}"
+                                             ToolTip.Tip="Конструктор"
+                                             AutomationProperties.Name="Конструктор">
+                                    <Path Width="16"
+                                          Height="16"
+                                          Stretch="Uniform"
+                                          Stroke="{Binding $parent[RadioButton].Foreground}"
+                                          StrokeThickness="1.4"
+                                          StrokeJoin="Round"
+                                          Data="M9,5 L13,1 L22,10 L18,14 L15,11 L5,21 Q3.5,22.5 2,21 Q0.5,19.5 2,18 L12,8 Z" />
+                                </RadioButton>
+                                <RadioButton Classes="workspaceMode"
+                                             GroupName="WorkspaceMode"
+                                             IsChecked="{Binding IsBestiaryMode, Mode=OneWay}"
+                                             Command="{Binding SelectBestiaryModeCommand}"
+                                             ToolTip.Tip="Бестиарий"
+                                             AutomationProperties.Name="Бестиарий">
+                                    <Path Width="16"
+                                          Height="16"
+                                          Stretch="Uniform"
+                                          Stroke="{Binding $parent[RadioButton].Foreground}"
+                                          StrokeThickness="1.4"
+                                          StrokeJoin="Round"
+                                          Data="M12,5 Q7.5,1.5 2,3.5 L2,18 Q7.5,16 12,19.5 Q16.5,16 22,18 L22,3.5 Q16.5,1.5 12,5 Z M12,5 L12,19.5" />
+                                </RadioButton>
+                            </StackPanel>
+                        </Border>
+                        <TextBlock Text="{Binding WorkspaceModeLabel}"
+                                   MinWidth="84"
+                                   VerticalAlignment="Center"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource InkBrush}" />
+                    </StackPanel>
                     <Button Width="26"
                             Height="26"
                             Padding="4"
@@ -68,8 +149,6 @@
                                 <Separator />
                                 <MenuItem Header="Сбросить настройки"
                                           Command="{Binding ResetSettingsCommand}" />
-                                <MenuItem Header="О программе"
-                                          Command="{Binding ShowAboutCommand}" />
                             </MenuFlyout>
                         </Button.Flyout>
                     </Button>

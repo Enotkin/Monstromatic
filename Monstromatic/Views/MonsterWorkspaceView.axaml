@@ -109,34 +109,6 @@
             <Setter Property="Margin"
                     Value="2,6,0,4" />
         </Style>
-        <Style Selector="ListBox.catalog ListBoxItem">
-            <Setter Property="HorizontalContentAlignment"
-                    Value="Stretch" />
-            <Setter Property="Template">
-                <ControlTemplate>
-                    <Border Name="EntrySurface"
-                            Padding="8,5"
-                            Margin="0,0,0,3"
-                            Background="{DynamicResource PanelBrush}"
-                            CornerRadius="8"
-                            BorderBrush="{DynamicResource LineBrush}"
-                            BorderThickness="1">
-                        <ContentPresenter Content="{TemplateBinding Content}"
-                                          ContentTemplate="{TemplateBinding ContentTemplate}" />
-                    </Border>
-                </ControlTemplate>
-            </Setter>
-        </Style>
-        <Style Selector="ListBox.catalog ListBoxItem:pointerover /template/ Border#EntrySurface">
-            <Setter Property="Background"
-                    Value="{DynamicResource RaisedBrush}" />
-        </Style>
-        <Style Selector="ListBox.catalog ListBoxItem:selected /template/ Border#EntrySurface">
-            <Setter Property="BorderBrush"
-                    Value="{DynamicResource AccentBrush}" />
-            <Setter Property="Background"
-                    Value="{DynamicResource RaisedBrush}" />
-        </Style>
     </UserControl.Styles>
 
     <Grid Background="{DynamicResource CanvasBrush}">
@@ -410,6 +382,16 @@
                      ItemsSource="{Binding BestiaryEntries}"
                      SelectedItem="{Binding SelectedBestiaryEntry, Mode=TwoWay}"
                      ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListBox.ItemContainerTheme>
+                    <ControlTheme TargetType="ListBoxItem">
+                        <Setter Property="HorizontalContentAlignment"
+                                Value="Stretch" />
+                        <Setter Property="Padding"
+                                Value="8,5" />
+                        <Setter Property="Margin"
+                                Value="0,0,0,3" />
+                    </ControlTheme>
+                </ListBox.ItemContainerTheme>
                 <ListBox.ItemTemplate>
                     <DataTemplate>
                         <Grid ColumnDefinitions="*,Auto"

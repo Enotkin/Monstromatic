@@ -55,6 +55,50 @@
         <Setter Property="Background"
                 Value="#402F53" />
     </Style>
+    <Style Selector="ToggleButton.feature, ListBox.catalog ListBoxItem">
+        <Setter Property="Template">
+            <ControlTemplate TargetType="ContentControl">
+                <Grid>
+                    <Border Name="Tile"
+                            Background="{DynamicResource PanelBrush}"
+                            CornerRadius="4"
+                            BorderBrush="{DynamicResource LineBrush}"
+                            BorderThickness="1"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          VerticalAlignment="Top" />
+                    </Border>
+                    <Border Name="Selection"
+                            CornerRadius="4"
+                            BorderThickness="3"
+                            BorderBrush="{DynamicResource AccentBrush}"
+                            IsVisible="False"
+                            IsHitTestVisible="False" />
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style
+        Selector="ToggleButton.feature:pointerover /template/ Border#Tile,
+                  ToggleButton.feature:checked /template/ Border#Tile,
+                  ListBox.catalog ListBoxItem:pointerover /template/ Border#Tile,
+                  ListBox.catalog ListBoxItem:selected /template/ Border#Tile">
+        <Setter Property="Background"
+                Value="{DynamicResource RaisedBrush}" />
+    </Style>
+    <Style
+        Selector="ToggleButton.feature:checked /template/ Border#Selection,
+                  ListBox.catalog ListBoxItem:selected /template/ Border#Selection">
+        <Setter Property="IsVisible"
+                Value="True" />
+    </Style>
+    <Style
+        Selector="ToggleButton.feature:focus-visible /template/ Border#Tile,
+                  ListBox.catalog ListBoxItem:focus-visible /template/ Border#Tile">
+        <Setter Property="BorderBrush"
+                Value="{DynamicResource AccentBrush}" />
+    </Style>
     <Style Selector="TextBox, ComboBox, NumericUpDown">
         <Setter Property="Background"
                 Value="{DynamicResource PanelBrush}" />

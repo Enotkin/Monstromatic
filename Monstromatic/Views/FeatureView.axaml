@@ -10,35 +10,9 @@
     <UserControl.Styles>
         <Style Selector="ToggleButton.feature">
             <Setter Property="Padding" Value="7,5"/>
-            <Setter Property="Template">
-                <ControlTemplate>
-                    <Grid>
-                        <Border Name="Tile" Background="{DynamicResource PanelBrush}" CornerRadius="4"
-                                BorderBrush="{DynamicResource LineBrush}" BorderThickness="1"
-                                Padding="{TemplateBinding Padding}">
-                            <ContentPresenter Content="{TemplateBinding Content}" VerticalAlignment="Top"/>
-                        </Border>
-                        <Border Name="Selection" CornerRadius="4" BorderThickness="3"
-                                BorderBrush="{DynamicResource AccentBrush}" IsVisible="False"
-                                IsHitTestVisible="False"/>
-                    </Grid>
-                </ControlTemplate>
-            </Setter>
         </Style>
         <Style Selector="ToggleButton.feature.withComment">
             <Setter Property="Padding" Value="7,5,29,5"/>
-        </Style>
-        <Style Selector="ToggleButton.feature:pointerover /template/ Border#Tile">
-            <Setter Property="Background" Value="{DynamicResource RaisedBrush}"/>
-        </Style>
-        <Style Selector="ToggleButton.feature:checked /template/ Border#Tile">
-            <Setter Property="Background" Value="{DynamicResource RaisedBrush}"/>
-        </Style>
-        <Style Selector="ToggleButton.feature:checked /template/ Border#Selection">
-            <Setter Property="IsVisible" Value="True"/>
-        </Style>
-        <Style Selector="ToggleButton.feature:focus-visible /template/ Border#Tile">
-            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
         </Style>
         <Style Selector="ToggleButton.feature:disabled">
             <Setter Property="Opacity" Value="0.45"/>
