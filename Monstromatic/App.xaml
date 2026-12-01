@@ -4,27 +4,41 @@
              xmlns:dvm="clr-namespace:Monstromatic.ViewModels.Design;assembly=Monstromatic"
              x:Class="Monstromatic.App"
              RequestedThemeVariant="Dark">
-  <Application.DataTemplates>
-    <local:ViewLocator/>
-  </Application.DataTemplates>
+    <Application.DataTemplates>
+        <local:ViewLocator />
+    </Application.DataTemplates>
 
-  <Application.Resources>
-    <dvm:DesignVmLocator x:Key="DesignVmLocator"/>
-    <SolidColorBrush x:Key="CanvasBrush" Color="#100E15" />
-    <SolidColorBrush x:Key="PanelBrush" Color="#1A1721" />
-    <SolidColorBrush x:Key="RaisedBrush" Color="#251F2E" />
-    <SolidColorBrush x:Key="LineBrush" Color="#3E354A" />
-    <SolidColorBrush x:Key="InkBrush" Color="#F3EEF7" />
-    <SolidColorBrush x:Key="MutedBrush" Color="#B7ABBF" />
-    <SolidColorBrush x:Key="AccentBrush" Color="#C6A7EF" />
-    <SolidColorBrush x:Key="AccentFillBrush" Color="#53396E" />
-    <StaticResource x:Key="GroupCardBrush" ResourceKey="RaisedBrush" />
-    <StaticResource x:Key="GroupAccentBrush" ResourceKey="AccentBrush" />
-  </Application.Resources>
+    <Application.Resources>
+        <dvm:DesignVmLocator x:Key="DesignVmLocator" />
+        <SolidColorBrush x:Key="CanvasBrush"
+                         Color="#100E15" />
+        <SolidColorBrush x:Key="PanelBrush"
+                         Color="#1A1721" />
+        <SolidColorBrush x:Key="RaisedBrush"
+                         Color="#251F2E" />
+        <SolidColorBrush x:Key="LineBrush"
+                         Color="#3E354A" />
+        <SolidColorBrush x:Key="InkBrush"
+                         Color="#F3EEF7" />
+        <SolidColorBrush x:Key="MutedBrush"
+                         Color="#B7ABBF" />
+        <SolidColorBrush x:Key="AccentBrush"
+                         Color="#C6A7EF" />
+        <SolidColorBrush x:Key="AccentFillBrush"
+                         Color="#53396E" />
+        <SolidColorBrush x:Key="ToolTipBackgroundBrush"
+                         Color="#392B49" />
+        <SolidColorBrush x:Key="ToolTipBorderBrush"
+                         Color="#9571B8" />
+        <StaticResource x:Key="GroupCardBrush"
+                        ResourceKey="RaisedBrush" />
+        <StaticResource x:Key="GroupAccentBrush"
+                        ResourceKey="AccentBrush" />
+    </Application.Resources>
 
-  <Application.Styles>
-    <SimpleTheme />
-    <StyleInclude Source="/Styles/Interface.axaml" />
-    <StyleInclude Source="/Styles/Dialog.axaml" />
-  </Application.Styles>
+    <Application.Styles>
+        <SimpleTheme />
+        <StyleInclude Source="/Styles/Interface.axaml" />
+        <StyleInclude Source="/Styles/Dialog.axaml" />
+    </Application.Styles>
 </Application>

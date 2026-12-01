@@ -39,6 +39,12 @@ public partial class MainWindowViewModel : ViewModelBase
     [Reactive] private BestiaryEntry? _selectedBestiaryEntry;
     [Reactive] private string? _bestiarySearchText;
     [Reactive] private bool _hasRememberedProfile;
+    [Reactive] private bool _isBestiaryMode;
+
+    public string WorkspaceModeButtonText => IsBestiaryMode ? "Конструктор" : "Бестиарий";
+
+    [ReactiveCommand]
+    private void SwitchWorkspaceMode() => IsBestiaryMode = !IsBestiaryMode;
 
     public MainWindowViewModel(
         IAppSettingsProvider settingsProvider,
@@ -52,23 +58,26 @@ public partial class MainWindowViewModel : ViewModelBase
         _profileService = profileService;
         _hasRememberedProfile = profileService.RememberedProfileId is not null;
 
+        this.WhenAnyValue(x => x.IsBestiaryMode)
+            .Subscribe(_ => this.RaisePropertyChanged(nameof(WorkspaceModeButtonText)));
+
         ResolveMissingQualityNames();
         ((INotifyCollectionChanged)_bestiaryService.Entries).CollectionChanged += (_, _) =>
-        {
-            ResolveMissingQualityNames();
-            this.RaisePropertyChanged(nameof(BestiaryEntries));
-        };
+                                                                                  {
+                                                                                      ResolveMissingQualityNames();
+                                                                                      this.RaisePropertyChanged(nameof(BestiaryEntries));
+                                                                                  };
 
         this.WhenAnyValue(x => x.BestiarySearchText).Subscribe(_ =>
-        {
-            if (SelectedBestiaryEntry is not null && !MatchesBestiarySearch(SelectedBestiaryEntry))
-            {
-                SelectedBestiaryEntry = null;
-            }
+                                                               {
+                                                                   if (SelectedBestiaryEntry is not null && !MatchesBestiarySearch(SelectedBestiaryEntry))
+                                                                   {
+                                                                       SelectedBestiaryEntry = null;
+                                                                   }
 
-            this.RaisePropertyChanged(nameof(BestiaryEntries));
-            this.RaisePropertyChanged(nameof(EmptyBestiaryMessage));
-        });
+                                                                   this.RaisePropertyChanged(nameof(BestiaryEntries));
+                                                                   this.RaisePropertyChanged(nameof(EmptyBestiaryMessage));
+                                                               });
 
         var canGenerateEncounter = this
             .WhenAnyValue(x => x.Name, x => x.SelectedQuality,
@@ -87,8 +96,8 @@ public partial class MainWindowViewModel : ViewModelBase
         ResetSettingsCommand = ReactiveCommand.CreateFromTask(ResetSettings);
 
         var hasSelectedBestiaryEntry = this
-            .WhenAnyValue(x => x.SelectedBestiaryEntry)
-            .Select(entry => entry is not null);
+                                       .WhenAnyValue(x => x.SelectedBestiaryEntry)
+                                       .Select(entry => entry is not null);
 
         SelectBestiaryEntryCommand = ReactiveCommand.CreateFromTask(
             SelectBestiaryEntry,
@@ -98,9 +107,9 @@ public partial class MainWindowViewModel : ViewModelBase
             hasSelectedBestiaryEntry);
 
         var hasSelectedFeatures = _featureController.SelectedFeatures
-            .Connect()
-            .QueryWhenChanged(features => features.Count > 0)
-            .StartWith(false);
+                                                    .Connect()
+                                                    .QueryWhenChanged(features => features.Count > 0)
+                                                    .StartWith(false);
 
         CreateFeatureCommand = ReactiveCommand.CreateFromTask(CreateFeature);
         DeleteFeaturesCommand = ReactiveCommand.CreateFromTask(
@@ -119,9 +128,9 @@ public partial class MainWindowViewModel : ViewModelBase
     public IEnumerable<string> Qualities => _settingsProvider.Settings.MonsterQualities.Select(x => x.Key);
 
     public IEnumerable<BestiaryEntry> BestiaryEntries => _bestiaryService.Entries
-        .Where(MatchesBestiarySearch)
-        .OrderBy(entry => entry.Name, StringComparer.CurrentCultureIgnoreCase)
-        .ToArray();
+                                                                         .Where(MatchesBestiarySearch)
+                                                                         .OrderBy(entry => entry.Name, StringComparer.CurrentCultureIgnoreCase)
+                                                                         .ToArray();
 
     public string EmptyBestiaryMessage => string.IsNullOrWhiteSpace(BestiarySearchText)
         ? "Сохрани монстра в бестиарий из его карточки, и он появится здесь."
@@ -229,22 +238,22 @@ public partial class MainWindowViewModel : ViewModelBase
 
         var featureUsage = GetBestiaryFeatureUsage();
         var blockedFeatures = selectedFeatures
-            .Select(feature => new
-            {
-                Feature = feature,
-                MonsterNames = featureUsage.TryGetValue(feature.Key, out var monsterNames)
-                    ? monsterNames
-                    : []
-            })
-            .Where(usage => usage.MonsterNames.Count > 0)
-            .ToArray();
+                              .Select(feature => new
+                              {
+                                  Feature = feature,
+                                  MonsterNames = featureUsage.TryGetValue(feature.Key, out var monsterNames)
+                                      ? monsterNames
+                                      : []
+                              })
+                              .Where(usage => usage.MonsterNames.Count > 0)
+                              .ToArray();
 
         var blockedKeys = blockedFeatures
-            .Select(usage => usage.Feature.Key)
-            .ToHashSet();
+                          .Select(usage => usage.Feature.Key)
+                          .ToHashSet();
         var removableFeatures = selectedFeatures
-            .Where(feature => !blockedKeys.Contains(feature.Key))
-            .ToArray();
+                                .Where(feature => !blockedKeys.Contains(feature.Key))
+                                .ToArray();
 
         if (removableFeatures.Length > 0)
         {
@@ -260,7 +269,7 @@ public partial class MainWindowViewModel : ViewModelBase
         if (blockedFeatures.Length > 0)
         {
             var warningLines = blockedFeatures.Select(usage =>
-                $"• «{usage.Feature.DisplayName}» — {string.Join(", ", usage.MonsterNames.Select(name => $"«{name}»"))}");
+                                                          $"• «{usage.Feature.DisplayName}» — {string.Join(", ", usage.MonsterNames.Select(name => $"«{name}»"))}");
             await ShowMessage.Handle(new MessageRequest(
                 "Удаление особенностей",
                 "Некоторые особенности нельзя удалить",
@@ -329,8 +338,8 @@ public partial class MainWindowViewModel : ViewModelBase
     {
         var current = _profileService.Current;
         var otherNames = _profileService.Profiles
-            .Where(profile => profile.Id != current.Id)
-            .Select(profile => profile.Name);
+                                        .Where(profile => profile.Id != current.Id)
+                                        .Select(profile => profile.Name);
 
         var name = await ShowProfileNameDialog.Handle(
             new ProfileNameViewModel("Название профиля", current.Name, otherNames));
@@ -478,9 +487,9 @@ public partial class MainWindowViewModel : ViewModelBase
         }
 
         var affectedMonsters = _bestiaryService.Entries
-            .Where(entry => removedQualityNames.Contains(entry.QualityName, StringComparer.CurrentCultureIgnoreCase))
-            .Select(entry => $"• {entry.Name}")
-            .ToArray();
+                                               .Where(entry => removedQualityNames.Contains(entry.QualityName, StringComparer.CurrentCultureIgnoreCase))
+                                               .Select(entry => $"• {entry.Name}")
+                                               .ToArray();
 
         if (affectedMonsters.Length == 0)
         {
@@ -524,9 +533,9 @@ public partial class MainWindowViewModel : ViewModelBase
         {
             var baseLevel = entry.Level - entry.Features.Sum(feature => feature.LevelModifier);
             var qualityName = _settingsProvider.Settings.MonsterQualities
-                .Where(quality => quality.Value == baseLevel)
-                .Select(quality => quality.Key)
-                .FirstOrDefault();
+                                               .Where(quality => quality.Value == baseLevel)
+                                               .Select(quality => quality.Key)
+                                               .FirstOrDefault();
 
             if (!string.IsNullOrWhiteSpace(qualityName))
             {
@@ -547,10 +556,11 @@ public partial class MainWindowViewModel : ViewModelBase
         };
 
         categories.AddRange(_settingsProvider.Settings.SkillDefinitions.Select(skill =>
-            new FeatureCategory(
-                $"skill:{skill.Tag}",
-                skill.Name,
-                features.Where(feature => feature.Feature.HasSkillModifier(skill.Tag)).ToArray())));
+                                                                                   new FeatureCategory(
+                                                                                       $"skill:{skill.Tag}",
+                                                                                       skill.Name,
+                                                                                       features.Where(feature => feature.Feature.HasSkillModifier(skill.Tag))
+                                                                                               .ToArray())));
 
         FeatureCategories = categories;
         SelectedCategory = categories.FirstOrDefault(category => category.Key == activeKey) ?? categories[0];
@@ -559,11 +569,11 @@ public partial class MainWindowViewModel : ViewModelBase
     private IEnumerable<FeatureViewModel> GetFeatureViewModels()
     {
         return _settingsProvider.Features
-            .Where(f => !f.IsHidden)
-            .Select(f => new FeatureViewModel(
-                f,
-                _featureController,
-                _settingsProvider.Settings.SkillDefinitions))
-            .OrderBy(f => f.DisplayName);
+                                .Where(f => !f.IsHidden)
+                                .Select(f => new FeatureViewModel(
+                                            f,
+                                            _featureController,
+                                            _settingsProvider.Settings.SkillDefinitions))
+                                .OrderBy(f => f.DisplayName);
     }
 }
