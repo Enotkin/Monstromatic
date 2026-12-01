@@ -2,14 +2,14 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             mc:Ignorable="d" d:DesignWidth="200" d:DesignHeight="108"
+             mc:Ignorable="d" d:DesignWidth="200" d:DesignHeight="76"
              x:Class="Monstromatic.Views.FeatureView"
-             Width="200" Height="108" Margin="0,0,6,6"
+             Width="200" Height="76" Margin="0,0,6,6"
              HorizontalAlignment="Left" VerticalAlignment="Top"
              Design.DataContext="{Binding Source={StaticResource DesignVmLocator}, Path=FeatureVm}">
     <UserControl.Styles>
         <Style Selector="ToggleButton.feature">
-            <Setter Property="Padding" Value="11"/>
+            <Setter Property="Padding" Value="9,8"/>
             <Setter Property="Template">
                 <ControlTemplate>
                     <Grid>
@@ -26,7 +26,7 @@
             </Setter>
         </Style>
         <Style Selector="ToggleButton.feature.withComment">
-            <Setter Property="Padding" Value="11,11,37,11"/>
+            <Setter Property="Padding" Value="9,8,35,8"/>
         </Style>
         <Style Selector="ToggleButton.feature:pointerover /template/ Border#Tile">
             <Setter Property="Background" Value="{DynamicResource RaisedBrush}"/>
@@ -50,18 +50,18 @@
                       IsChecked="{Binding IsFeatureSelected, Mode=OneWay}"
                       HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
                       ToolTip.Tip="{Binding DisplayName}" AutomationProperties.Name="{Binding DisplayName}">
-            <StackPanel Spacing="4">
+            <Grid RowDefinitions="Auto,*" RowSpacing="3">
                 <TextBlock Text="{Binding Title}" TextWrapping="Wrap" MaxLines="2"
                            TextTrimming="CharacterEllipsis" FontWeight="SemiBold"
                            Foreground="{DynamicResource InkBrush}"/>
-                <TextBlock Text="{Binding Details}" TextWrapping="Wrap" FontSize="12" MaxLines="3"
+                <TextBlock Grid.Row="1" Text="{Binding Details}" TextWrapping="Wrap" FontSize="12" MaxLines="3"
                            TextTrimming="CharacterEllipsis" IsVisible="{Binding HasDetails}"
                            Foreground="{DynamicResource MutedBrush}"/>
-            </StackPanel>
+            </Grid>
         </ToggleButton>
 
         <Button Name="DescriptionButton" HorizontalAlignment="Right" VerticalAlignment="Top"
-                Width="24" Height="24" Margin="7" Padding="3" CornerRadius="12"
+                Width="24" Height="24" Margin="5" Padding="3" CornerRadius="12"
                 Background="Transparent" BorderThickness="0" ToolTip.Tip="Описание особенности"
                 AutomationProperties.Name="Показать описание особенности" IsVisible="{Binding HasComment}">
             <Button.Flyout>
