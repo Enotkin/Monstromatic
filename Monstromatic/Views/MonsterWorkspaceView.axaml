@@ -202,11 +202,10 @@
                     </Grid>
                 </Border>
                 <ScrollViewer Grid.Row="2" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-                    <ItemsControl x:Name="FeatureList" ItemsSource="{Binding SelectedCategory.Features}"
-                                  SizeChanged="OnFeatureListSizeChanged">
+                    <ItemsControl x:Name="FeatureList" ItemsSource="{Binding SelectedCategory.Features}">
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
-                                <UniformGrid Columns="2"/>
+                                <WrapPanel Orientation="Horizontal"/>
                             </ItemsPanelTemplate>
                         </ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
