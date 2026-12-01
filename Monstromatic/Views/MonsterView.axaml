@@ -27,13 +27,6 @@
         <Style Selector=".preview Button.remove-monster">
             <Setter Property="IsVisible" Value="False" />
         </Style>
-        <Style Selector="NumericUpDown.monster-level">
-            <Setter Property="Minimum" Value="0" />
-        </Style>
-        <Style Selector=".preview NumericUpDown.monster-level">
-            <Setter Property="Minimum" Value="2" />
-            <Setter Property="Maximum" Value="200" />
-        </Style>
         <Style Selector="ToggleButton.fallen">
             <Setter Property="ToolTip.Tip" Value="Отметить павшим" />
             <Setter Property="AutomationProperties.Name" Value="Отметить павшим" />
@@ -79,15 +72,11 @@
                                          LostFocus="MonsterNameEditor_OnLostFocus" KeyDown="MonsterNameEditor_OnKeyDown" />
                             </Grid>
                         </Border>
-                        <NumericUpDown Grid.Column="2" Classes="monster-level" Value="{Binding Levell, Mode=TwoWay}"
-                                       IsEnabled="{Binding !#DeathButton.IsChecked}"
-                                       Width="67" Height="24" Padding="4,0" Increment="2" FormatString="0"
-                                       ToolTip.Tip="Личный уровень монстра" AutomationProperties.Name="Личный уровень монстра">
-                            <NumericUpDown.InnerLeftContent>
-                                <TextBlock Text="Ур." FontSize="11" Foreground="{StaticResource MutedBrush}"
-                                           VerticalAlignment="Center" Margin="3,0,0,0" />
-                            </NumericUpDown.InnerLeftContent>
-                        </NumericUpDown>
+                        <views:LevelControl Grid.Column="2" Level="{Binding Level}"
+                                            DecreaseCommand="{Binding RemoveLevelCommand}"
+                                            IncreaseCommand="{Binding AddLevelCommand}"
+                                            IsEnabled="{Binding !#DeathButton.IsChecked}"
+                                            ToolTip.Tip="Личный уровень монстра" />
                         <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
                             <ToggleButton Name="DeathButton" Classes="card-action fallen" FontSize="16" Content="☠" />
                             <Button Classes="card-action" Command="{Binding ResetModificationsCommand}"

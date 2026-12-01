@@ -1,0 +1,41 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Monstromatic.Views.LevelControl"
+             x:Name="Root">
+    <Border Background="{DynamicResource PanelBrush}"
+            CornerRadius="7"
+            BorderBrush="{DynamicResource GroupAccentBrush}"
+            BorderThickness="1">
+        <StackPanel Orientation="Horizontal"
+                    Spacing="3"
+                    VerticalAlignment="Center">
+            <Button Name="LevelDownButton"
+                    Width="22"
+                    Height="24"
+                    Padding="0"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Content="−"
+                    Command="{Binding DecreaseCommand, ElementName=Root}"
+                    AutomationProperties.Name="Понизить уровень"
+                    ToolTip.Tip="Понизить уровень на 2" />
+            <TextBlock Text="{Binding Level, ElementName=Root, StringFormat='Ур. {0}'}"
+                       MinWidth="32"
+                       FontSize="13"
+                       FontWeight="Bold"
+                       VerticalAlignment="Center"
+                       TextAlignment="Center"
+                       Foreground="{DynamicResource GroupAccentBrush}" />
+            <Button Name="LevelUpButton"
+                    Width="22"
+                    Height="24"
+                    Padding="0"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Content="+"
+                    Command="{Binding IncreaseCommand, ElementName=Root}"
+                    AutomationProperties.Name="Повысить уровень"
+                    ToolTip.Tip="Повысить уровень на 2" />
+        </StackPanel>
+    </Border>
+</UserControl>

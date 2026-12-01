@@ -18,20 +18,9 @@
                                     Background="{DynamicResource GroupHeaderBrush}" Foreground="{DynamicResource GroupAccentBrush}">
                     <views:CustomHeader.Tools>
                         <StackPanel Orientation="Horizontal" Spacing="4">
-                            <Border Name="LevelBadge" Background="{DynamicResource PanelBrush}" CornerRadius="7"
-                                    BorderBrush="{DynamicResource GroupAccentBrush}" BorderThickness="1">
-                                <StackPanel Orientation="Horizontal" Spacing="3" VerticalAlignment="Center">
-                                    <Button Name="LevelDownButton" Width="22" Height="24" Padding="0" Background="Transparent"
-                                            BorderThickness="0" Content="−" Command="{Binding RemoveLevelCommand}"
-                                            AutomationProperties.Name="Понизить уровень" ToolTip.Tip="Понизить уровень на 2" />
-                                    <TextBlock Text="{Binding Level, StringFormat='Ур. {0}'}" MinWidth="32"
-                                               FontSize="13" FontWeight="Bold" VerticalAlignment="Center" TextAlignment="Center"
-                                               Foreground="{DynamicResource GroupAccentBrush}" />
-                                    <Button Name="LevelUpButton" Width="22" Height="24" Padding="0" Background="Transparent"
-                                            BorderThickness="0" Content="+" Command="{Binding AddLevelCommand}"
-                                            AutomationProperties.Name="Повысить уровень" ToolTip.Tip="Повысить уровень на 2" />
-                                </StackPanel>
-                            </Border>
+                            <views:LevelControl Level="{Binding Level}"
+                                                DecreaseCommand="{Binding RemoveLevelCommand}"
+                                                IncreaseCommand="{Binding AddLevelCommand}" />
                             <Button Name="GroupActionsButton" Width="26" Height="24" Padding="0"
                                     AutomationProperties.Name="Действия группы" ToolTip.Tip="Действия группы">
                                 <PathIcon Width="14" Height="12" Foreground="{DynamicResource InkBrush}"

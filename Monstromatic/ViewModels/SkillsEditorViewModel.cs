@@ -275,6 +275,18 @@ public class SkillsEditorViewModel : ViewModelBase
                 changeLevel(level);
         }
 
+        protected override void AddLevel()
+        {
+            if (Level < 200)
+                base.AddLevel();
+        }
+
+        protected override void RemoveLevel()
+        {
+            if (Level > 2)
+                base.RemoveLevel();
+        }
+
         protected override void ResetModifications() => reset();
     }
 }

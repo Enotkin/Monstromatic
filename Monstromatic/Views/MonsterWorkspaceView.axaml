@@ -44,13 +44,13 @@
             <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
         </Style>
         <Style Selector="ListBox.types ListBoxItem">
+            <Setter Property="Padding" Value="9,6"/>
             <Setter Property="HorizontalContentAlignment" Value="Left"/>
-            <Setter Property="Margin" Value="0,0,0,2"/>
+            <Setter Property="Margin" Value="0,0,0,4"/>
             <Setter Property="AutomationProperties.Name" Value="{Binding}"/>
         </Style>
         <Style Selector=".compact ListBox.types ListBoxItem">
-            <Setter Property="Padding" Value="9,2"/>
-            <Setter Property="Margin" Value="0,0,0,2"/>
+            <Setter Property="Padding" Value="9,4"/>
         </Style>
         <Style Selector="ListBox.types ListBoxItem /template/ Border#Choice">
             <Setter Property="Background" Value="{DynamicResource PanelBrush}"/>
@@ -109,12 +109,12 @@
 
         <Grid Grid.Row="1" ColumnDefinitions="142,*" IsVisible="{Binding #ConstructorMode.IsSelected}">
             <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,1,0" Padding="6,5,6,6">
-                <Grid RowDefinitions="Auto,Auto,*,Auto">
-                    <TextBox Text="{Binding Name, Mode=TwoWay}" Watermark="Имя монстра"
+                <Grid RowDefinitions="Auto,*,Auto,Auto">
+                    <TextBox Grid.Row="2" Text="{Binding Name, Mode=TwoWay}" Watermark="Имя монстра"
                              AutomationProperties.Name="Имя монстра" MinHeight="26" Padding="9,0"
-                             VerticalContentAlignment="Center"/>
-                    <TextBlock Grid.Row="1" Classes="overline type-label" Text="ТИП МОНСТРА"/>
-                    <ListBox x:Name="QualityPicker" Grid.Row="2" Classes="choices types" ItemsSource="{Binding Qualities}"
+                             Margin="0,7,0,0" VerticalContentAlignment="Center"/>
+                    <TextBlock Grid.Row="0" Classes="overline type-label" Text="ТИП МОНСТРА"/>
+                    <ListBox x:Name="QualityPicker" Grid.Row="1" Classes="choices types" ItemsSource="{Binding Qualities}"
                              SelectedItem="{Binding SelectedQuality, Mode=TwoWay}" AutomationProperties.Name="Тип монстра"
                              ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                         <ListBox.ItemTemplate>
@@ -126,17 +126,53 @@
                 </Grid>
             </Border>
             <Grid Grid.Column="1" Margin="6,4,6,4" RowDefinitions="Auto,Auto,*">
-                <ListBox x:Name="CategoryPicker" Classes="choices categories" ItemsSource="{Binding FeatureCategories}"
-                         SelectedItem="{Binding SelectedCategory, Mode=TwoWay}" AutomationProperties.Name="Категории особенностей"
-                         ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Disabled"
-                         ScrollViewer.AllowAutoHide="False" Margin="0,0,0,3">
-                    <ListBox.ItemsPanel>
-                        <ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate>
-                    </ListBox.ItemsPanel>
-                    <ListBox.ItemTemplate>
-                        <DataTemplate><TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis"/></DataTemplate>
-                    </ListBox.ItemTemplate>
-                </ListBox>
+                <Grid Margin="0,0,0,3" ClipToBounds="True">
+                    <ListBox x:Name="CategoryPicker" Classes="choices categories" ItemsSource="{Binding FeatureCategories}"
+                             SelectedItem="{Binding SelectedCategory, Mode=TwoWay}" AutomationProperties.Name="Категории особенностей"
+                             ScrollViewer.HorizontalScrollBarVisibility="Hidden" ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                             Margin="0">
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate><TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis"/></DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <Border x:Name="CategoryFadeLeft" Width="44" HorizontalAlignment="Left"
+                            IsHitTestVisible="False" IsVisible="False">
+                        <Border.OpacityMask>
+                            <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                                <GradientStop Color="#00FFFFFF" Offset="0"/>
+                                <GradientStop Color="White" Offset="0.3"/>
+                                <GradientStop Color="White" Offset="0.7"/>
+                                <GradientStop Color="#00FFFFFF" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.OpacityMask>
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
+                                <GradientStop Color="#B053396E" Offset="0"/>
+                                <GradientStop Color="#0053396E" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                    <Border x:Name="CategoryFadeRight" Width="44" HorizontalAlignment="Right"
+                            IsHitTestVisible="False" IsVisible="False">
+                        <Border.OpacityMask>
+                            <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                                <GradientStop Color="#00FFFFFF" Offset="0"/>
+                                <GradientStop Color="White" Offset="0.3"/>
+                                <GradientStop Color="White" Offset="0.7"/>
+                                <GradientStop Color="#00FFFFFF" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.OpacityMask>
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
+                                <GradientStop Color="#0053396E" Offset="0"/>
+                                <GradientStop Color="#B053396E" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                </Grid>
                 <Border Grid.Row="1" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1,0,0"
                         Padding="0,3,0,3">
                     <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
@@ -161,18 +197,55 @@
                         </StackPanel>
                     </Grid>
                 </Border>
-                <ScrollViewer Grid.Row="2" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-                    <ItemsControl x:Name="FeatureList" ItemsSource="{Binding SelectedCategory.Features}">
-                        <ItemsControl.ItemsPanel>
-                            <ItemsPanelTemplate>
-                                <WrapPanel Orientation="Horizontal"/>
-                            </ItemsPanelTemplate>
-                        </ItemsControl.ItemsPanel>
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate><views:FeatureView/></DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                </ScrollViewer>
+                <Grid Grid.Row="2" ClipToBounds="True">
+                    <ScrollViewer x:Name="FeatureScrollViewer" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Hidden"
+                                  ScrollChanged="OnFeatureScrollChanged" Loaded="OnFeatureScrollLoaded">
+                        <ItemsControl x:Name="FeatureList" ItemsSource="{Binding SelectedCategory.Features}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel Orientation="Horizontal"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate><views:FeatureView/></DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                    <Border x:Name="FeatureFadeTop" Height="44" VerticalAlignment="Top"
+                            IsHitTestVisible="False" IsVisible="False">
+                        <Border.OpacityMask>
+                            <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
+                                <GradientStop Color="#00FFFFFF" Offset="0"/>
+                                <GradientStop Color="White" Offset="0.15"/>
+                                <GradientStop Color="White" Offset="0.85"/>
+                                <GradientStop Color="#00FFFFFF" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.OpacityMask>
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                                <GradientStop Color="#B053396E" Offset="0"/>
+                                <GradientStop Color="#0053396E" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                    <Border x:Name="FeatureFadeBottom" Height="44" VerticalAlignment="Bottom"
+                            IsHitTestVisible="False" IsVisible="False">
+                        <Border.OpacityMask>
+                            <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
+                                <GradientStop Color="#00FFFFFF" Offset="0"/>
+                                <GradientStop Color="White" Offset="0.15"/>
+                                <GradientStop Color="White" Offset="0.85"/>
+                                <GradientStop Color="#00FFFFFF" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.OpacityMask>
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                                <GradientStop Color="#0053396E" Offset="0"/>
+                                <GradientStop Color="#B053396E" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                </Grid>
                 <TextBlock Grid.Row="2" Text="В этой категории пока нет особенностей."
                            Margin="3,20" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap"
                            IsVisible="{Binding !ItemCount, ElementName=FeatureList}"/>

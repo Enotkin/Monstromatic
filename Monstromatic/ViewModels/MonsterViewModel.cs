@@ -105,17 +105,13 @@ public partial class MonsterViewModel : ViewModelBase
     }
 
     [ReactiveCommand]
-    private void AddLevel()
-    {
-        _monster.PersonalLevel += 2;
-        UpdateLevelAndSkills();
-    }
+    protected virtual void AddLevel() => SetLevel(Level + 2);
 
     [ReactiveCommand]
-    private void RemoveLevel()
+    protected virtual void RemoveLevel()
     {
-        _monster.PersonalLevel -= 2;
-        UpdateLevelAndSkills();
+        if (Level >= 2)
+            SetLevel(Level - 2);
     }
 
     public void UpdateLevel()
